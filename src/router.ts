@@ -5,6 +5,7 @@ import Forum from '@/comps/Forum/ForumView.vue'
 import Course from '@/comps/Course/CourseView.vue'
 
 const routes = [
+  { path: '/', redirect: { path: '/login' } },
   { path: '/login', component: Login },
   { path: '/dashboard', component: Dashboard },
   { path: '/forum', component: Forum },
