@@ -1,5 +1,7 @@
 <script setup lang="ts"></script>
 
-<template>I'm login page</template>
+<template>
+  <div></div>
+</template>
 
 <style scoped></style>

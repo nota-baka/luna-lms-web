@@ -19,12 +19,9 @@ function triggerRoute(route: string) {
 button {
   padding: 10px;
   margin: 5px;
-  background-color: #fffaf0;
-  color: #5f3e20;
-  border: 2px solid #5f3e20;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  border: 2px solid var(--color-border);
   border-radius: 5px;
-}
-button:hover {
-  background-color: #ccc8be;
 }
 </style>
