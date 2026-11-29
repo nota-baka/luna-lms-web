@@ -1,8 +1,8 @@
 import { createMemoryHistory, createRouter } from 'vue-router'
-import Dashboard from '@/Dashboard/DashboardView.vue'
-import Login from '@/Login/LoginView.vue'
-import Forum from '@/Forum/ForumView.vue'
-import Course from '@/Course/CourseView.vue'
+import Dashboard from '@/comps/Dashboard/DashboardView.vue'
+import Login from '@/comps/Login/LoginView.vue'
+import Forum from '@/comps/Forum/ForumView.vue'
+import Course from '@/comps/Course/CourseView.vue'
 
 const routes = [
   { path: '/login', component: Login },
