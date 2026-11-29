@@ -1,14 +1,63 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { ref } from 'vue'
+import { type Account, type AuthLoginPayload, AuthLogin } from '@/api'
+import Cookies from 'js-cookie'
+
+const account = ref<Account | undefined>(undefined)
+
+const email = ref('')
+const password = ref('')
+
+const isSubmitting = ref(false)
+
+async function tryLogin() {
+  isSubmitting.value = true
+  if (email.value === '') {
+    // TODO: replace with proper error message
+    alert('Email address field is empty')
+    return
+  }
+  if (password.value === '') {
+    // TODO: replace with proper error message
+    alert('Password field is empty')
+    return
+  }
+  const payload: AuthLoginPayload = {
+    email: email.value,
+    password: password.value,
+  }
+  try {
+    account.value = await AuthLogin(payload)
+    Cookies.set('id', account.value.id)
+    Cookies.set('email', account.value.email)
+    Cookies.set('name', account.value.name)
+    Cookies.set('role', account.value.role)
+    alert(account.value.name)
+  } catch (err) {
+    alert(`failed to log into account: ${err}`)
+  } finally {
+    isSubmitting.value = false
+  }
+}
+</script>
 
 <template>
   <div class="form-center">
-    <form>
+    <form @submit.prevent="tryLogin">
       <div id="welcome">Login into account</div>
       <label for="email-input">Email Address:</label>
-      <input name="email-input" />
+      <input name="email-input" placeholder="your email" type="email" required v-model="email" />
       <label for="password-input">Password:</label>
-      <input name="password-input" />
-      <button id="login-button">Login</button>
+      <input
+        name="password-input"
+        placeholder="your password"
+        type="password"
+        required
+        v-model="password"
+      />
+      <button id="login-button" type="submit" :disabled="isSubmitting">
+        {{ isSubmitting ? 'Loginning...' : 'Login' }}
+      </button>
     </form>
   </div>
 </template>
@@ -42,6 +91,9 @@ form #welcome {
   background-color: var(--color-text);
   border-radius: var(--border-radius);
   font-size: 2rem;
+}
+form label {
+  color: var(--color-text);
 }
 form input {
   color: var(--color-text);
