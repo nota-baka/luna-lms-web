@@ -1,7 +1,11 @@
 :root {
-  --color-bg: #fffaf0;
+  --color-bg: hsl(40, 100%, 97%);
   --color-text: #5f3e20;
+  --color-text-bright: #e8c8ab;
   --color-accent: #cfbc2d;
   --color-accent-hover: #86791d;
   --color-border: #5f3e20;
+  --color-bg-dimmed: #745515;
+  --border-radius: 5px;
+  --border-width: 2px;
 }
