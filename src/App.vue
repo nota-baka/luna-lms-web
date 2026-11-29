@@ -1,11 +1,15 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import MainPanel from '@/ToolbarPanel/MainPanel.vue'
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <MainPanel id="main-panel" />
+  <RouterView />
 </template>
 
-<style scoped></style>
+<style scoped>
+#main-panel {
+  width: 100%;
+  display: none;
+}
+</style>
