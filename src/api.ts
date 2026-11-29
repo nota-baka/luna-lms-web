@@ -38,7 +38,7 @@ export async function request<T>(url: string, init?: RequestInit): Promise<T> {
 }
 
 // Login requester
-async function AuthLogin(payload: AuthLoginPayload): Promise<Account> {
+export async function AuthLogin(payload: AuthLoginPayload): Promise<Account> {
   return request<Account>(`${BASE_URL}/auth/login`, {
     method: 'POST',
     body: JSON.stringify(payload),
