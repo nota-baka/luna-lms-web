@@ -5,18 +5,16 @@ import MainPanel from '@/comps/ToolbarPanel/MainPanel.vue'
 import { useRoute, useRouter } from 'vue-router'
 
 const route = useRoute()
+const router = useRouter()
 
 const isLoginRoute = computed<boolean>(() => route.path === '/login')
 const showPanel = computed<boolean>(() => !isLoginRoute.value)
 
-const deviceId = ref<string | undefined>(undefined)
+router.beforeEach((to) => {
+  const deviceId = Cookies.get('device_id')
 
-onMounted(() => {
-  deviceId.value = Cookies.get('device_id')
-  if (deviceId.value === undefined) {
-    useRouter().push('/login')
-  } else {
-    useRouter().push('/dashboard')
+  if (!deviceId && to.path !== '/login') {
+    return '/login'
   }
 })
 </script>
