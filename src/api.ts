@@ -12,6 +12,8 @@ export interface AuthLoginPayload {
   password: string
 }
 
+export interface EmptyResponse {}
+
 // Asynchronous request helper function
 export async function request<T>(url: string, init?: RequestInit): Promise<T> {
   // Make request
@@ -43,5 +45,13 @@ export async function AuthLogin(payload: AuthLoginPayload): Promise<Account> {
     method: 'POST',
     credentials: 'include',
     body: JSON.stringify(payload),
+  })
+}
+
+// Logout requester
+export async function AuthLogout(): Promise<EmptyResponse> {
+  return request<EmptyResponse>(`${BASE_URL}/auth/logout`, {
+    method: 'POST',
+    credentials: 'include',
   })
 }
