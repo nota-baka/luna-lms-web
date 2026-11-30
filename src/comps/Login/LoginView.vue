@@ -2,6 +2,9 @@
 import { ref } from 'vue'
 import { type Account, type AuthLoginPayload, AuthLogin } from '@/api'
 import Cookies from 'js-cookie'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
 
 const account = ref<Account | undefined>(undefined)
 
@@ -32,7 +35,7 @@ async function tryLogin() {
     Cookies.set('email', account.value.email)
     Cookies.set('name', account.value.name)
     Cookies.set('role', account.value.role)
-    alert(account.value.name)
+    router.push('/dashboard')
   } catch (err) {
     alert(`failed to log into account: ${err}`)
   } finally {
