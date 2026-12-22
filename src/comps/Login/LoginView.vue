@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { type Account, type AuthLoginPayload, AuthLogin } from '@/api'
+import { AuthLogin } from '@/api'
 import Cookies from 'js-cookie'
 import { useRouter } from 'vue-router'
+import { ApiError } from '@/types/infer/errs'
+import type { Account } from '@/types/infer/entities'
+import type { RequestAuthLogin } from '@/types/infer/req'
 
 const router = useRouter()
 
@@ -25,19 +28,30 @@ async function tryLogin() {
     alert('Password field is empty')
     return
   }
-  const payload: AuthLoginPayload = {
+  const payload: RequestAuthLogin = {
     email: email.value,
     password: password.value,
   }
   try {
-    account.value = await AuthLogin(payload)
+    const data = await AuthLogin(payload)
+    account.value = {
+      id: data.id,
+      role: data.role,
+      name: data.name,
+      email: payload.email
+    }
     Cookies.set('id', account.value.id)
     Cookies.set('email', account.value.email)
     Cookies.set('name', account.value.name)
     Cookies.set('role', account.value.role)
     router.push('/dashboard')
   } catch (err) {
-    alert(`failed to log into account: ${err}`)
+    if (err instanceof ApiError) {
+      alert(err.message)
+    } else {
+      alert("Unknown error")
+      console.log(err)
+    }
   } finally {
     isSubmitting.value = false
   }

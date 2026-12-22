@@ -1,25 +1,11 @@
-import type { Course } from "@/types/infer/entities"
-import type { ResponseCourseGetPaged } from "@/types/infer/resp"
-import { ResponseCourseGetPagedNormSchema } from "@/types/schemas/respSchemas"
+import type { ResponseAuthLogin, ResponseCourseGetPaged } from "@/types/infer/resp"
+import { ResponseAuthLoginNormSchema, ResponseCourseGetPagedNormSchema } from "@/types/schemas/respSchemas"
 import { ApiErrorBodySchema } from "@/types/schemas/errSchemas"
 import { ApiError } from "@/types/infer/errs"
+import z from 'zod'
+import type { RequestAuthLogin } from "./types/infer/req"
 
 const BASE_URL = 'http://localhost:8080/api/v1'
-
-export interface Account {
-  id: string
-  name: string
-  email: string
-  role: string
-}
-
-export interface AuthLoginPayload {
-  email: string
-  password: string
-}
-
-// TODO: Remove EmptyResponse
-export interface EmptyResponse {}
 
 // Asynchronous request helper function
 export async function request<T>(
@@ -79,19 +65,18 @@ export async function request<T>(
   return result.data
 }
 
-// Login requester
-export async function AuthLogin(payload: AuthLoginPayload): Promise<Account> {
-  return request<Account>(`${BASE_URL}/auth/login`, {
-    method: 'POST',
-    credentials: 'include',
-    body: JSON.stringify(payload),
-  })
+// Requester: login
+export async function AuthLogin(payload: RequestAuthLogin): Promise<ResponseAuthLogin> {
+  return request<ResponseAuthLogin>(
+    `${BASE_URL}/auth/login`,
+    { method: 'POST', credentials: 'include', body: JSON.stringify(payload), },
+    ResponseAuthLoginNormSchema,
+)
 }
 
-// Logout requester
-export async function AuthLogout(): Promise<EmptyResponse> {
-  return request<EmptyResponse>(`${BASE_URL}/auth/logout`, {
-    method: 'POST',
-    credentials: 'include',
-  })
+// Requester: logout
+export async function AuthLogout(): Promise<undefined> {
+  return request<undefined>(`${BASE_URL}/auth/logout`,
+    { method: 'POST', credentials: 'include', },
+  )
 }
