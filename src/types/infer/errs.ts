@@ -1,7 +1,8 @@
-import type { ApiErrorSchema as ApiErrorBodySchema } from "../schemas/errSchemas";
+import type z from "zod";
+import type { ApiErrorBodySchema } from "../schemas/errSchemas";
 
 
-export type ApiErrorBody = Z.infer<typeof ApiErrorBodySchema>
+export type ApiErrorBody = z.infer<typeof ApiErrorBodySchema>
 
 export class ApiError extends Error {
   readonly status: number
