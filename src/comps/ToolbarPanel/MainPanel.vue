@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 import { AuthLogout } from '@/api'
+import { ApiError } from '@/types/infer/errs'
+import Cookies from 'js-cookie'
 
 const router = useRouter()
 
@@ -9,11 +11,24 @@ function triggerRoute(route: string) {
 }
 
 async function doLogout() {
-  const res = await AuthLogout()
-  if (res === undefined) {
-    triggerRoute('/login')
-  } else {
-    alert('failed to logout')
+  try {
+    const res = await AuthLogout()
+    if (res === undefined) {
+      Cookies.remove("id")
+      Cookies.remove("email")
+      Cookies.remove("name")
+      Cookies.remove("role")
+      triggerRoute('/login')
+    } else {
+      alert('failed to logout')
+    }
+  } catch (err) {
+    if (err instanceof ApiError) {
+      alert(err.message)
+    } else {
+      console.log(err)
+      alert("Unknown message")
+    }
   }
 }
 </script>
