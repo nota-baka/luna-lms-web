@@ -19,3 +19,10 @@ export const CourseNormSchema = CourseWireSchema.transform((raw) => ({
   endsAt: raw.ends_at,
   managers: raw.course_managers,
 }))
+
+export const AccountSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  email: z.string(),
+  role: z.string(),
+})
