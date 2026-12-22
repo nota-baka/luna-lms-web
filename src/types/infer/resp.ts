@@ -1,4 +1,4 @@
 import { z } from 'zod'
-import type { ResponseCourseGetPagedSchema } from '@/types/schemas/respSchemas'
+import type { ResponseCourseGetPagedNormSchema } from '@/types/schemas/respSchemas'
 
-export type ResponseCourseGetPaged = z.infer<typeof ResponseCourseGetPagedSchema>
+export type ResponseCourseGetPaged = z.infer<typeof ResponseCourseGetPagedNormSchema>
