@@ -57,6 +57,10 @@ export async function request<T>(
     })
   }
 
+  if (schema === undefined) {
+    return undefined as T
+  }
+
   const result = schema.safeParse(parsedJson)
   if (!result.success) {
     throw new Error(`Response schema mismatch for ${url}: ${result.error.message}`)
