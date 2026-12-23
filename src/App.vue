@@ -1,21 +1,12 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
-import Cookies from 'js-cookie'
 import MainPanel from '@/comps/ToolbarPanel/MainPanel.vue'
-import { useRoute, useRouter } from 'vue-router'
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 
 const route = useRoute()
-const router = useRouter()
 
 const isLoginRoute = computed<boolean>(() => route.path === '/login')
 const showPanel = computed<boolean>(() => !isLoginRoute.value)
-
-router.beforeEach((to) => {
-  const deviceId = Cookies.get('device_id')
-  if (!deviceId && to.path !== '/login') {
-    return '/login'
-  }
-})
 </script>
 
 <template>

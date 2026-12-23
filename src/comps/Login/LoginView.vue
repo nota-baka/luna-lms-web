@@ -44,7 +44,8 @@ async function tryLogin() {
     Cookies.set('email', account.value.email)
     Cookies.set('name', account.value.name)
     Cookies.set('role', account.value.role)
-    router.push('/dashboard')
+
+    router.push('/')
   } catch (err) {
     if (err instanceof ApiError) {
       alert(err.message)
