@@ -75,7 +75,7 @@ export async function AuthLogin(payload: RequestAuthLogin): Promise<ResponseAuth
     `${BASE_URL}/auth/login`,
     { method: 'POST', credentials: 'include', body: JSON.stringify(payload), },
     ResponseAuthLoginNormSchema,
-)
+  )
 }
 
 // Requester: logout
@@ -84,3 +84,14 @@ export async function AuthLogout(): Promise<undefined> {
     { method: 'POST', credentials: 'include', },
   )
 }
+// Requester: get courses paged
+export async function CourseGetPaged(
+  currentPage: number,
+  pageLimit: number = 100): Promise<ResponseCourseGetPaged> {
+  return request<ResponseCourseGetPaged>(
+    `${BASE_URL}/course/get/paged?page_number=${currentPage}&page_limit=${pageLimit}`,
+    { method: 'GET', credentials: 'include', },
+    ResponseCourseGetPagedNormSchema,
+  )
+}
+

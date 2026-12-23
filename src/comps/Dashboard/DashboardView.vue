@@ -1,5 +1,12 @@
+<script setup lang="ts">
+import CoursesView from './CoursesView.vue';
+
+</script>
+
 <script setup lang="ts"></script>
 
-<template>I'm dashboard</template>
+<template>
+  <CoursesView></CoursesView>
+</template>
 
 <style scoped></style>
