@@ -1,13 +1,15 @@
 import { z } from 'zod'
 
+const isodt = z.iso.datetime({offset: true}).transform(val => new Date(val))
+
 export const CourseWireSchema = z.object({
   id: z.string(),
   title: z.string(),
   description: z.string(),
   keywords: z.array(z.string()),
-  starts_at: z.string().transform((val) => new Date(val)),
-  ends_at: z.string().nullable().optional().transform((val) => (val ? new Date(val) : undefined)),
-  course_managers: z.array(z.string()).nullable().optional(),
+  starts_at: isodt,
+  ends_at: isodt.optional(),
+  course_managers: z.array(z.string()).optional(),
 })
 
 export const CourseNormSchema = CourseWireSchema.transform((raw) => ({
