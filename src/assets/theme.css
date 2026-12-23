@@ -1,11 +1,14 @@
 :root {
-  --color-bg: hsl(40, 100%, 97%);
+  --color-body-bg: hsl(38, 92%, 95%);
+  --color-bg: hsl(40, 100%, 93%);
   --color-text: #5f3e20;
   --color-text-bright: #e8c8ab;
-  --color-accent: #cfbc2d;
-  --color-accent-hover: #86791d;
+  --color-accent: #fada0e;
+  --color-accent-hover: #fde96c;
   --color-border: #5f3e20;
-  --color-bg-dimmed: #e3d8c2;
+  --color-bg-dimmed: hsl(40, 49%, 85%);
   --border-radius: 5px;
   --border-width: 2px;
+  --shadow-size: 4px;
+  --shadow-color: rgba(95, 63, 32, 0.5);
 }
