@@ -24,18 +24,20 @@ async function updateCourseList() {
 </script>
 
 <template>
-  <div class="courses-grid">
-    <CourseItem v-for="course in courseList" :key="course.id" :id="course.id" :title="course.title" :description="course.description" :keywords="course.keywords" :startsAt="course.startsAt" :endsAt="course.endsAt ?? undefined"/>
+  <div>
+    <div class="courses-grid">
+      <CourseItem v-for="course in courseList" :key="course.id" :id="course.id" :title="course.title" :description="course.description" :keywords="course.keywords" :startsAt="course.startsAt" :endsAt="course.endsAt ?? undefined"/>
+    </div>
+    <button @click="updateCourseList">
+      BIG BUTTON
+    </button>
   </div>
-  <button @click="updateCourseList">
-    BIG BUTTON
-  </button>
 </template>
 
 <style lang="css" scoped>
 .courses-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: 1rem;
 }
 </style>
