@@ -12,7 +12,6 @@ const showPanel = computed<boolean>(() => !isLoginRoute.value)
 
 router.beforeEach((to) => {
   const deviceId = Cookies.get('device_id')
-
   if (!deviceId && to.path !== '/login') {
     return '/login'
   }
@@ -20,15 +19,17 @@ router.beforeEach((to) => {
 </script>
 
 <template>
-  <MainPanel id="main-panel" v-show="showPanel" />
-  <RouterView id="main-view" />
+    <MainPanel id="main-panel" v-show="showPanel" />
+    <RouterView id="main-view" />
 </template>
 
 <style scoped>
 #main-panel {
+  background-color: var(--color-text);
   width: 100%;
 }
+
 #main-view {
-  background-color: var(--color-bg);
+  padding: 1rem;
 }
 </style>

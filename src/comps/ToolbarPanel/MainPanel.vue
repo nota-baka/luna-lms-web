@@ -43,11 +43,16 @@ async function doLogout() {
 
 <style scoped>
 button {
-  padding: 10px;
-  margin: 5px;
-  background-color: var(--color-bg);
+  padding: 0.8em;
+  margin: 0.4em;
+  background-color: var(--color-bg-dimmed);
   color: var(--color-text);
-  border: 2px solid var(--color-border);
-  border-radius: 5px;
+  font-weight: bold;
+  border: var(--border-width) double var(--color-bg-dimmed);
+  border-radius: var(--border-radius);
+}
+button:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-text)
 }
 </style>
