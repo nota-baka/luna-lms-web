@@ -5,20 +5,31 @@
     title: string
     description: string
     keywords: string[]
-    startsAt: Date
-    endsAt?: Date
+    startsAt: string
+    endsAt?: string
   }>()
 </script>
 
 <template>
-  <li>
-    <h3>{{ props.title }}</h3>
-    <p>{{ props.description }}</p>
-    <!-- <p>{{ props.startsAt.toLocaleString() }}</p> -->
-    <!-- <p v-show="endsAt">{{ props.endsAt?.toLocaleDateString() }}</p> -->
-  </li>
+  <article>
+    <header>
+      <h3>{{ props.title }}</h3>
+      <p>
+        <time>{{ new Date(startsAt).toLocaleString() }}</time>
+        <span aria-hidden="false" v-show="endsAt"> - </span>
+        <time v-show="endsAt">{{ endsAt ? new Date(endsAt).toLocaleString : "" }}</time>
+      </p>
+    </header>
+    <p> {{ description }} </p>
+  </article>
 </template>
 
 <style lang="css" scoped>
-
+article {
+  background-color: var(--color-bg);
+  padding: 1rem;
+  color: var(--color-fg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--border-radius);
+}
 </style>
