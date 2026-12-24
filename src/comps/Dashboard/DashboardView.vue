@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import CoursesView from './CoursesView.vue'
+import CoursesView from './CourseListing.vue'
 </script>
 
 <script setup lang="ts"></script>
