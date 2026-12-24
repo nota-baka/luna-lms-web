@@ -9,5 +9,7 @@ import CoursesView from './CoursesView.vue'
 </template>
 
 <style scoped>
-
+.course-view {
+  overflow-y: auto;
+}
 </style>
