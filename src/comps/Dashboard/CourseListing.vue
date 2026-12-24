@@ -50,7 +50,7 @@ async function updateCourseList() {
   }
 }
 
-const scrollView = useTemplateRef("scroll-view")
+const scrollView = useTemplateRef('scroll-view')
 
 const { reset } = useInfiniteScroll(
   scrollView,
@@ -59,7 +59,7 @@ const { reset } = useInfiniteScroll(
   },
   {
     distance: pageLimit,
-    canLoadMore: () => currentPage.value !== totalPages.value
+    canLoadMore: () => currentPage.value !== totalPages.value,
   },
 )
 
@@ -69,7 +69,6 @@ function resetList() {
   totalPages.value = 0
   reset()
 }
-
 </script>
 
 <template>
