@@ -1,13 +1,13 @@
 <script setup lang="ts">
 // JUST FOR TEST
-  const props = defineProps<{
-    id: string
-    title: string
-    description: string
-    keywords: string[]
-    startsAt: string
-    endsAt?: string
-  }>()
+const props = defineProps<{
+  id: string
+  title: string
+  description: string
+  keywords: string[]
+  startsAt: Date
+  endsAt?: Date | null
+}>()
 </script>
 
 <template>
@@ -15,12 +15,12 @@
     <header>
       <h3>{{ props.title }}</h3>
       <p>
-        <time>{{ new Date(startsAt).toLocaleDateString() }}</time>
+        <time>{{ startsAt.toLocaleDateString() }}</time>
         <span aria-hidden="false" v-show="endsAt"> - </span>
-        <time v-show="endsAt">{{ endsAt ? new Date(endsAt).toLocaleDateString() : "" }}</time>
+        <time v-show="endsAt">{{ endsAt ? endsAt.toLocaleDateString() : '' }}</time>
       </p>
     </header>
-    <p> {{ description }} </p>
+    <p>{{ description }}</p>
   </article>
 </template>
 
@@ -40,5 +40,4 @@ header {
   color: var(--color-bg);
   border-radius: var(--border-radius);
 }
-
 </style>
