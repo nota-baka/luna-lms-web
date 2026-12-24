@@ -10,13 +10,22 @@ const showPanel = computed<boolean>(() => !isLoginRoute.value)
 </script>
 
 <template>
-  <MainPanel id="main-panel" v-show="showPanel" />
-  <RouterView id="main-view" />
+  <div class="root">
+    <MainPanel id="main-panel" v-show="showPanel" />
+    <RouterView id="main-view" />
+  </div>
 </template>
 
 <style scoped>
+.root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
 #main-panel {
   background-color: var(--color-text);
-  width: 100%;
+  width: 100vw;
+  height: 3rem;
 }
 </style>

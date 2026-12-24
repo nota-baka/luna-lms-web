@@ -34,7 +34,7 @@ async function doLogout() {
 </script>
 
 <template>
-  <div>
+  <div class="panel">
     <button @click="doLogout">Logout</button>
     <button @click="triggerRoute('/dashboard')">Dashboard</button>
     <button @click="triggerRoute('/forum')">Forum</button>
@@ -42,8 +42,11 @@ async function doLogout() {
 </template>
 
 <style scoped>
+.panel {
+  display: flex;
+  flex-direction: row;
+}
 button {
-  padding: 0.8em;
   margin: 0.4em;
   background-color: var(--color-bg-dimmed);
   color: var(--color-text);
