@@ -5,26 +5,30 @@ import CourseItem from './CourseItem.vue'
 import { CourseGetPaged } from '@/api.ts'
 import { ApiError } from '@/types/infer/errs.ts'
 
-// const sortCourses = (c1: Course, c2: Course) => {
-//   const d1 = new Date(c1.startsAt)
-//   const d2 = new Date(c2.startsAt)
-//   if (d1 < d2) return -1
-//   if (d1 > d2) return 1
-//   return 0
-// }
-
 const courseList = ref<Course[]>([])
 
-// const pastCourses = computed(() => {
-//   return courseList.value
-//     .filter((c) => c.endsAt && new Date(c.endsAt) < new Date())
-//     .sort(sortCourses)
-// })
+const sortCourses = (c1: Course, c2: Course) => {
+  const t1 = c1.startsAt.getTime()
+  const t2 = c2.startsAt.getTime()
+  if (t1 < t2) return 1
+  if (t1 > t2) return -1
+  return 0
+}
 
-// const currentCourses = computed() => {
-//   return courseList.value
-//     .filter((c) => c.startsAt)
-// }
+const upcomingCourses = computed(() => {
+  const now = Date.now()
+  return courseList.value.filter((c) => c.startsAt.getTime() > now).sort(sortCourses)
+})
+const currentCourses = computed(() => {
+  const now = Date.now()
+  return courseList.value
+    .filter((c) => c.startsAt.getTime() <= now && (!c.endsAt || c.endsAt.getTime() >= now))
+    .sort(sortCourses)
+})
+const pastCourses = computed(() => {
+  const now = Date.now()
+  return courseList.value.filter((c) => c.endsAt && c.endsAt.getTime() < now).sort(sortCourses)
+})
 
 async function updateCourseList() {
   try {
@@ -42,24 +46,68 @@ async function updateCourseList() {
 </script>
 
 <template>
-  <div>
-    <div class="courses-grid">
-      <CourseItem
-        v-for="course in courseList"
-        :key="course.id"
-        :id="course.id"
-        :title="course.title"
-        :description="course.description"
-        :keywords="course.keywords"
-        :startsAt="course.startsAt"
-        :endsAt="course.endsAt ?? undefined"
-      />
-    </div>
+  <div class="root">
     <button @click="updateCourseList">BIG BUTTON</button>
+    <section>
+      <h2>Current courses</h2>
+      <div class="courses-grid">
+        <CourseItem
+          v-for="course in currentCourses"
+          :key="course.id"
+          :id="course.id"
+          :title="course.title"
+          :description="course.description"
+          :keywords="course.keywords"
+          :startsAt="course.startsAt"
+          :endsAt="course.endsAt"
+        />
+      </div>
+    </section>
+    <section>
+      <h2>Upcoming courses</h2>
+      <div class="courses-grid">
+        <CourseItem
+          v-for="course in upcomingCourses"
+          :key="course.id"
+          :id="course.id"
+          :title="course.title"
+          :description="course.description"
+          :keywords="course.keywords"
+          :startsAt="course.startsAt"
+          :endsAt="course.endsAt"
+        />
+      </div>
+    </section>
+    <section>
+      <h2>Past courses</h2>
+      <div class="courses-grid">
+        <CourseItem
+          v-for="course in pastCourses"
+          :key="course.id"
+          :id="course.id"
+          :title="course.title"
+          :description="course.description"
+          :keywords="course.keywords"
+          :startsAt="course.startsAt"
+          :endsAt="course.endsAt"
+        />
+      </div>
+    </section>
   </div>
 </template>
 
 <style lang="css" scoped>
+.root {
+  border: var(--border-width) solid var(--color-border);
+}
+section {
+  margin-bottom: 1rem;
+  border-top: var(--border-width) solid var(--color-border);
+}
+section h2 {
+  margin: 1rem;
+  color: var(--color-text);
+}
 .courses-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));

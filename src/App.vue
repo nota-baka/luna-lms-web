@@ -19,8 +19,4 @@ const showPanel = computed<boolean>(() => !isLoginRoute.value)
   background-color: var(--color-text);
   width: 100%;
 }
-
-#main-view {
-  padding: 1rem;
-}
 </style>

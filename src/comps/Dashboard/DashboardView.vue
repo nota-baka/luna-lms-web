@@ -5,7 +5,9 @@ import CoursesView from './CoursesView.vue'
 <script setup lang="ts"></script>
 
 <template>
-  <CoursesView></CoursesView>
+  <CoursesView class="course-view"></CoursesView>
 </template>
 
-<style scoped></style>
+<style scoped>
+
+</style>
