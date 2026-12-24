@@ -1,9 +1,12 @@
-import type { ResponseAuthLogin, ResponseCourseGetPaged } from "@/types/infer/resp"
-import { ResponseAuthLoginNormSchema, ResponseCourseGetPagedNormSchema } from "@/types/schemas/respSchemas"
-import { ApiErrorBodySchema } from "@/types/schemas/errSchemas"
-import { ApiError } from "@/types/infer/errs"
+import type { ResponseAuthLogin, ResponseCourseGetPaged } from '@/types/infer/resp'
+import {
+  ResponseAuthLoginNormSchema,
+  ResponseCourseGetPagedNormSchema,
+} from '@/types/schemas/respSchemas'
+import { ApiErrorBodySchema } from '@/types/schemas/errSchemas'
+import { ApiError } from '@/types/infer/errs'
 import z from 'zod'
-import type { RequestAuthLogin } from "./types/infer/req"
+import type { RequestAuthLogin } from './types/infer/req'
 
 const BASE_URL = 'http://localhost:8080/api/v1'
 
@@ -11,7 +14,7 @@ const BASE_URL = 'http://localhost:8080/api/v1'
 export async function request<T>(
   url: string,
   init?: RequestInit,
-  schema?: z.ZodType<T>
+  schema?: z.ZodType<T>,
 ): Promise<T> {
   // Make request
   const response = await fetch(url, {
@@ -73,25 +76,37 @@ export async function request<T>(
 export async function AuthLogin(payload: RequestAuthLogin): Promise<ResponseAuthLogin> {
   return request<ResponseAuthLogin>(
     `${BASE_URL}/auth/login`,
-    { method: 'POST', credentials: 'include', body: JSON.stringify(payload), },
+    { method: 'POST', credentials: 'include', body: JSON.stringify(payload) },
     ResponseAuthLoginNormSchema,
   )
 }
 
 // Requester: logout
 export async function AuthLogout(): Promise<undefined> {
-  return request<undefined>(`${BASE_URL}/auth/logout`,
-    { method: 'POST', credentials: 'include', },
-  )
+  return request<undefined>(`${BASE_URL}/auth/logout`, { method: 'POST', credentials: 'include' })
 }
 // Requester: get courses paged
 export async function CourseGetPaged(
   currentPage: number,
-  pageLimit: number = 100): Promise<ResponseCourseGetPaged> {
+  pageLimit: number = 100,
+): Promise<ResponseCourseGetPaged> {
   return request<ResponseCourseGetPaged>(
     `${BASE_URL}/course/get/paged?page_number=${currentPage}&page_limit=${pageLimit}`,
-    { method: 'GET', credentials: 'include', },
+    { method: 'GET', credentials: 'include' },
     ResponseCourseGetPagedNormSchema,
   )
 }
 
+// export interface ResponseCourseParticipantsGetPaged {
+//   accounts: CourseParticipant[]
+//   currentPage: number
+//   totalPages: number
+// }
+
+// // // Course participants get paged requester
+// export async function CourseParticipantsGetPaged(courseId: string, currentPage: number, pageLimit: number): Promise<ResponseCourseParticipantsGetPaged> {
+//   return request<ResponseCourseParticipantsGetPaged>(`${BASE_URL}/course/${courseId}/participants/get/paged?page_number=${currentPage}&page_limit=${pageLimit}`, {
+//     method: 'GET',
+//     credentials: 'include',
+//   })
+// }

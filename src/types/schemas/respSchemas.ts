@@ -7,11 +7,13 @@ export const ResponseCourseGetPagedWireSchema = z.object({
   total_pages: z.number().int().nonnegative(),
 })
 
-export const ResponseCourseGetPagedNormSchema = ResponseCourseGetPagedWireSchema.transform((raw) => ({
-  courses: raw.courses.map((c) => CourseNormSchema.parse(c)),
-  currentPage: raw.current_page,
-  totalPages: raw.total_pages,
-}))
+export const ResponseCourseGetPagedNormSchema = ResponseCourseGetPagedWireSchema.transform(
+  (raw) => ({
+    courses: raw.courses.map((c) => CourseNormSchema.parse(c)),
+    currentPage: raw.current_page,
+    totalPages: raw.total_pages,
+  }),
+)
 
 export const ResponseAuthLoginWireSchema = z.object({
   account_id: z.string(),

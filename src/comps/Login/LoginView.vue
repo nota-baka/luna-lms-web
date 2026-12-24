@@ -38,7 +38,7 @@ async function tryLogin() {
       id: data.id,
       role: data.role,
       name: data.name,
-      email: payload.email
+      email: payload.email,
     }
     Cookies.set('id', account.value.id)
     Cookies.set('email', account.value.email)
@@ -50,7 +50,7 @@ async function tryLogin() {
     if (err instanceof ApiError) {
       alert(err.message)
     } else {
-      alert("Unknown error")
+      alert('Unknown error')
       console.log(err)
     }
   } finally {

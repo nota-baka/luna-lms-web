@@ -1,4 +1,5 @@
-body, html {
+body,
+html {
   background-color: var(--color-body-bg);
   margin: 0;
 }

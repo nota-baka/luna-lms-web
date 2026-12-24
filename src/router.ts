@@ -6,14 +6,15 @@ import Cookies from 'js-cookie'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
 const routes = [
-  { path: '/',
+  {
+    path: '/',
     redirect: () => {
       const savedRoute = localStorage.getItem('last_route')
       if (savedRoute && savedRoute !== '/') {
         return savedRoute
       }
       return '/dashboard'
-    }
+    },
   },
   { path: '/login', component: Login },
   { path: '/dashboard', component: Dashboard },

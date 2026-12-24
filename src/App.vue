@@ -10,8 +10,8 @@ const showPanel = computed<boolean>(() => !isLoginRoute.value)
 </script>
 
 <template>
-    <MainPanel id="main-panel" v-show="showPanel" />
-    <RouterView id="main-view" />
+  <MainPanel id="main-panel" v-show="showPanel" />
+  <RouterView id="main-view" />
 </template>
 
 <style scoped>

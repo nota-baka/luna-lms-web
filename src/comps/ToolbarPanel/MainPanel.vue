@@ -14,10 +14,10 @@ async function doLogout() {
   try {
     const res = await AuthLogout()
     if (res === undefined) {
-      Cookies.remove("id")
-      Cookies.remove("email")
-      Cookies.remove("name")
-      Cookies.remove("role")
+      Cookies.remove('id')
+      Cookies.remove('email')
+      Cookies.remove('name')
+      Cookies.remove('role')
       triggerRoute('/login')
     } else {
       alert('failed to logout')
@@ -27,7 +27,7 @@ async function doLogout() {
       alert(err.message)
     } else {
       console.log(err)
-      alert("Unknown message")
+      alert('Unknown message')
     }
   }
 }
@@ -53,6 +53,6 @@ button {
 }
 button:hover {
   background-color: var(--color-accent);
-  border-color: var(--color-text)
+  border-color: var(--color-text);
 }
 </style>
