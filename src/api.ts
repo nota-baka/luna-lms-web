@@ -1,7 +1,12 @@
-import type { ResponseAuthLogin, ResponseCourseGetPaged } from '@/types/infer/resp'
+import type {
+  ResponseAuthLogin,
+  ResponseCourseGetPaged,
+  ResponseTaskGetPaged,
+} from '@/types/infer/resp'
 import {
   ResponseAuthLoginNormSchema,
   ResponseCourseGetPagedNormSchema,
+  ResponseTaskGetPagedNormSchema,
 } from '@/types/schemas/respSchemas'
 import { ApiErrorBodySchema } from '@/types/schemas/errSchemas'
 import { ApiError } from '@/types/infer/errs'
@@ -85,6 +90,7 @@ export async function AuthLogin(payload: RequestAuthLogin): Promise<ResponseAuth
 export async function AuthLogout(): Promise<undefined> {
   return request<undefined>(`${BASE_URL}/auth/logout`, { method: 'POST', credentials: 'include' })
 }
+
 // Requester: get courses paged
 export async function CourseGetPaged(
   currentPage: number,
@@ -94,6 +100,19 @@ export async function CourseGetPaged(
     `${BASE_URL}/course/get/paged?page_number=${currentPage}&page_limit=${pageLimit}`,
     { method: 'GET', credentials: 'include' },
     ResponseCourseGetPagedNormSchema,
+  )
+}
+
+// Requester: get tasks paged
+export async function TaskGetPaged(
+  courseId: string,
+  currentPage: number,
+  pageLimit: number = 100,
+): Promise<ResponseTaskGetPaged> {
+  return request<ResponseTaskGetPaged>(
+    `${BASE_URL}/course/${courseId}/task/get/paged?page_number=${currentPage}&page_limit=${pageLimit}`,
+    { method: 'GET', credentials: 'include' },
+    ResponseTaskGetPagedNormSchema,
   )
 }
 
