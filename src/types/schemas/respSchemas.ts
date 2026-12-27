@@ -1,5 +1,9 @@
-import { z } from 'zod'
-import { AccountSchema, CourseNormSchema, CourseWireSchema } from '@/types/schemas/entitiesSchemas'
+import { nonnegative, z } from 'zod'
+import {
+  CourseNormSchema,
+  CourseWireSchema,
+  TaskWireSchema,
+} from '@/types/schemas/entitiesSchemas'
 
 export const ResponseCourseGetPagedWireSchema = z.object({
   courses: z.array(CourseWireSchema),
@@ -14,6 +18,18 @@ export const ResponseCourseGetPagedNormSchema = ResponseCourseGetPagedWireSchema
     totalPages: raw.total_pages,
   }),
 )
+
+export const ResponseTaskGetPagedWireSchema = z.object({
+  tasks: z.array(TaskWireSchema),
+  current_page: z.number().int().nonnegative(),
+  total_pages: z.number().int().nonnegative(),
+})
+
+export const ResponseTaskGetPagedNormSchema = ResponseTaskGetPagedWireSchema.transform((raw) => ({
+  tasks: raw.tasks.map((c) => CourseNormSchema.parse(c)),
+  currentPage: raw.current_page,
+  totalPages: raw.total_pages,
+}))
 
 export const ResponseAuthLoginWireSchema = z.object({
   account_id: z.string(),
