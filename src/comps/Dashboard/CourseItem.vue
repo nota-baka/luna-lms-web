@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-// JUST FOR TEST
 const props = defineProps<{
   id: string
   title: string
@@ -44,12 +43,12 @@ article {
   text-decoration: none;
 }
 
-.rlink:hover header {
+.rlink:hover header, .rlink:focus-within header {
   background-color: var(--color-accent);
   color: var(--color-text)
 }
 
-article:has(> .rlink:hover) {
+article:has(> .rlink:hover, .rlink:focus-within) {
   border-color: var(--color-accent)
 }
 
