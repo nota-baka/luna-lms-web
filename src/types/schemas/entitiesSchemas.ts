@@ -26,3 +26,21 @@ export const AccountSchema = z.object({
   email: z.string(),
   role: z.string(),
 })
+
+export const TaskWireSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  visible: z.boolean(),
+  starts_at: z.iso.datetime({ offset: true }),
+  ends_at: z.iso.datetime({ offset: true }).optional().nullable(),
+  max_session_time: z.number().optional().nullable(),
+})
+
+export const TaskNormSchema = TaskWireSchema.transform((raw) => ({
+  id: raw.id,
+  title: raw.title,
+  visible: raw.visible,
+  startsAt: new Date(raw.starts_at),
+  endsAt: raw.ends_at ? new Date(raw.ends_at) : undefined,
+  maxSessionTime: raw.max_session_time,
+}))
