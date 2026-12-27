@@ -33,7 +33,7 @@ export const TaskWireSchema = z.object({
   visible: z.boolean(),
   starts_at: z.iso.datetime({ offset: true }),
   ends_at: z.iso.datetime({ offset: true }).optional().nullable(),
-  max_session_time: z.number().optional().nullable(),
+  max_session_time: z.number().int().nonnegative().optional().nullable(),
 })
 
 export const TaskNormSchema = TaskWireSchema.transform((raw) => ({
