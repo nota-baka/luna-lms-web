@@ -2,6 +2,7 @@ import { nonnegative, z } from 'zod'
 import {
   CourseNormSchema,
   CourseWireSchema,
+  TaskNormSchema,
   TaskWireSchema,
 } from '@/types/schemas/entitiesSchemas'
 
@@ -26,7 +27,7 @@ export const ResponseTaskGetPagedWireSchema = z.object({
 })
 
 export const ResponseTaskGetPagedNormSchema = ResponseTaskGetPagedWireSchema.transform((raw) => ({
-  tasks: raw.tasks.map((c) => CourseNormSchema.parse(c)),
+  tasks: raw.tasks.map((c) => TaskNormSchema.parse(c)),
   currentPage: raw.current_page,
   totalPages: raw.total_pages,
 }))
