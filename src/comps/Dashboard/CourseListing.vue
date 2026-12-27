@@ -7,8 +7,8 @@ import { ApiError } from '@/types/infer/errs.ts'
 import { useInfiniteScroll } from '@vueuse/core'
 
 const courseList = ref<Course[]>([])
-const currentPage = ref<number>(1)
-const totalPages = ref<number>(0)
+const currentPage = ref<number>(0)
+const totalPages = ref<number>(1)
 const pageLimit = 10
 
 const sortCourses = (c1: Course, c2: Course) => {
@@ -36,10 +36,10 @@ const pastCourses = computed(() => {
 
 async function updateCourseList() {
   try {
-    const data = await CourseGetPaged(currentPage.value, pageLimit)
+    const data = await CourseGetPaged(currentPage.value + 1, pageLimit)
     courseList.value = courseList.value.concat(data.courses)
     currentPage.value = data.currentPage
-    totalPages.value = data.totalPages
+    totalPages.value = data.totalPages == 0 ? 1 : data.totalPages
   } catch (err) {
     if (err instanceof ApiError) {
       alert(err.message)
@@ -52,28 +52,27 @@ async function updateCourseList() {
 
 const scrollView = useTemplateRef('scroll-view')
 
-const { reset } = useInfiniteScroll(
+useInfiniteScroll(
   scrollView,
   () => {
     updateCourseList()
   },
   {
     distance: pageLimit,
-    canLoadMore: () => currentPage.value !== totalPages.value,
+    canLoadMore: () => currentPage.value < totalPages.value,
   },
 )
 
-function resetList() {
-  courseList.value = []
-  currentPage.value = 1
-  totalPages.value = 0
-  reset()
-}
+// function resetList() {
+//   courseList.value = []
+//   currentPage.value = 1
+//   totalPages.value = 0
+//   reset()
+// }
 </script>
 
 <template>
   <div class="root" ref="scroll-view">
-    <button @click="resetList">Reset list</button>
     <section>
       <h2>Current courses</h2>
       <div class="courses-grid">
