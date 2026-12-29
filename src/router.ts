@@ -1,5 +1,5 @@
 import Cookies from 'js-cookie'
-import { createMemoryHistory, createRouter } from 'vue-router'
+import { createMemoryHistory, createRouter, createWebHistory } from 'vue-router'
 
 const Login = () => import('@/comps/Login/LoginView.vue')
 const Dashboard = () => import('@/comps/Dashboard/DashboardView.vue')
@@ -26,7 +26,7 @@ const routes = [
 ]
 
 export const router = createRouter({
-  history: createMemoryHistory(),
+  history: createWebHistory(),
   routes,
 })
 
