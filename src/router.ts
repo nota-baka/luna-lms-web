@@ -1,9 +1,10 @@
-import Dashboard from '@/comps/Dashboard/DashboardView.vue'
-import Forum from '@/comps/Forum/ForumView.vue'
-import Login from '@/comps/Login/LoginView.vue'
 import Cookies from 'js-cookie'
 import { createMemoryHistory, createRouter } from 'vue-router'
-import CourseView from './comps/Course/CourseView.vue'
+
+const Login = () => import('@/comps/Login/LoginView.vue')
+const Dashboard = () => import('@/comps/Dashboard/DashboardView.vue')
+const Forum = () => import('@/comps/Forum/ForumView.vue')
+const CourseView = () => import('@/comps/Course/CourseView.vue')
 
 const routes = [
   {
@@ -20,6 +21,7 @@ const routes = [
   { path: '/dashboard', component: Dashboard },
   { path: '/forum', component: Forum },
   { path: '/course/:id', component: CourseView },
+  // { path: '/admin' },
 ]
 
 export const router = createRouter({
