@@ -45,7 +45,11 @@ async function tryLogin() {
     Cookies.set('name', account.value.name)
     Cookies.set('role', account.value.role)
 
-    router.push('/')
+    if (account.value.role === 'administrator') {
+      router.push('/admin')
+    } else {
+      router.push('/')
+    }
   } catch (err) {
     if (err instanceof ApiError) {
       alert(err.message)
