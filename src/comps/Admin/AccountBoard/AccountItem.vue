@@ -57,9 +57,9 @@ function save() {
 </script>
 
 <template>
-  <form @submit.prevent="save" :class="{ 'is-deleted': props.isDeleted }">
+  <form @submit.prevent="save" class="flex-row" :class="{'is-deleted': props.isDeleted }">
     <dl>
-      <div>
+      <div class="dark-bg">
         <dt>Name</dt>
         <dd>
           <span v-if="!isMenuOpen">{{ props.name }}</span>
@@ -71,7 +71,7 @@ function save() {
           />
         </dd>
       </div>
-      <div>
+      <div class="dark-bg">
         <dt>Email</dt>
         <dd>
           <span v-if="!isMenuOpen">{{ props.email }}</span>
@@ -83,7 +83,7 @@ function save() {
           />
         </dd>
       </div>
-      <div>
+      <div class="dark-bg">
         <dt>Role</dt>
         <dd>
           <span v-if="!isMenuOpen">{{ props.role }}</span>
@@ -99,10 +99,10 @@ function save() {
       </div>
       <div></div>
     </dl>
-    <section class="control" v-if="!isActor">
+    <section class="flex-col" v-if="!isActor">
       <button @click="isMenuOpen = !isMenuOpen" v-if="!isMenuOpen">Edit</button>
-      <button type="submit" :disabled="!isSavable" v-if="isMenuOpen">Save</button>
       <button @click="discard" v-if="isMenuOpen">Discard</button>
+      <button type="submit" :disabled="!isSavable" v-if="isMenuOpen">Save</button>
       <button @click="emit('restore', props.id)" v-if="props.isDeleted">Restore</button>
       <button @click="emit('delete', props.id)" v-if="!props.isDeleted && !isMenuOpen">
         Delete
@@ -112,18 +112,6 @@ function save() {
 </template>
 
 <style lang="css" scoped>
-form {
-  background-color: var(--color-bg);
-  padding: 0.5rem;
-  color: var(--color-text);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow-size) var(--shadow-size) var(--shadow-color);
-  display: flex;
-  flex-direction: row;
-  gap: 1rem;
-}
-
 form.is-deleted {
   background-color: grey;
 }
@@ -134,35 +122,13 @@ dl {
   display: grid;
   grid-template-columns: minmax(12rem, auto) minmax(12rem, auto) minmax(12rem, auto) 1fr;
   gap: 0.5rem;
-  background-color: var(--color-text);
-  color: var(--color-bg);
   margin: 0;
-  padding: 0.5rem;
-  border-radius: var(--border-radius);
+  padding: 0.2rem;
 }
 
 dl div {
-  display: flex;
-  flex-direction: column;
   justify-content: space-evenly;
   text-align: center;
-}
-
-dt {
-  font-weight: bold;
-}
-
-dd {
-  margin: 0;
-}
-
-input,
-select {
-  background-color: var(--color-bg);
-  border-radius: var(--border-radius);
-  color: var(--color-text);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--border-radius);
 }
 
 .is-empty {
@@ -173,28 +139,9 @@ select {
   border-color: var(--color-accent);
 }
 
-.control {
-  display: flex;
-  flex-direction: column;
+.flex-col {
+  gap: 0.6rem;
   justify-content: space-evenly;
   width: 6rem;
-}
-
-button {
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--border-radius);
-  font-weight: bold;
-}
-
-button:hover {
-  background-color: var(--color-text);
-  color: var(--color-bg);
-}
-
-button:disabled {
-  background-color: var(--color-text);
-  color: var(--color-bg);
 }
 </style>

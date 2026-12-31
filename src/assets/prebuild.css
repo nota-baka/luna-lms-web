@@ -22,4 +22,10 @@
   margin: 0.5rem;
   padding: 0.5rem;
   border: var(--border-width) solid var(--color-border);
+  overflow-y: auto;
+}
+
+.dark-bg {
+  background-color: var(--color-text);
+  color: var(--color-bg);
 }

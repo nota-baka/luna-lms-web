@@ -2,13 +2,7 @@ body {
   color: var(--color-text);
 }
 
-h1,
-header,
-article,
-form,
-button,
-select,
-input {
+* {
   border-radius: var(--border-radius);
 }
 
@@ -37,7 +31,7 @@ form {
   box-shadow: var(--shadow-size) var(--shadow-size) var(--shadow-color);
 }
 
-form {
+.form-two-col {
   display: grid;
   grid-template-columns: auto auto;
   gap: 1rem;
@@ -56,7 +50,7 @@ select {
 }
 
 button,
-label {
+label, dt {
   font-weight: bold;
 }
 
@@ -67,6 +61,10 @@ button:hover {
 button:disabled {
   background-color: var(--color-text);
   color: var(--color-bg-dimmed);
+}
+
+dd {
+  margin: 0;
 }
 
 .rlink {
