@@ -1,10 +1,12 @@
-import { nonnegative, z } from 'zod'
 import {
+  AccountExtendedNormSchema,
+  AccountExtendedWireSchema,
   CourseNormSchema,
   CourseWireSchema,
   TaskNormSchema,
   TaskWireSchema,
 } from '@/types/schemas/entitiesSchemas'
+import { nonnegative, z } from 'zod'
 
 export const ResponseCourseGetPagedWireSchema = z.object({
   courses: z.array(CourseWireSchema),
@@ -27,7 +29,7 @@ export const ResponseTaskGetPagedWireSchema = z.object({
 })
 
 export const ResponseTaskGetPagedNormSchema = ResponseTaskGetPagedWireSchema.transform((raw) => ({
-  tasks: raw.tasks ? raw.tasks.map((c) => TaskNormSchema.parse(c)) : [],
+  tasks: raw.tasks ? raw.tasks.map((t) => TaskNormSchema.parse(t)) : [],
   currentPage: raw.current_page,
   totalPages: raw.total_pages,
 }))
@@ -42,4 +44,18 @@ export const ResponseAuthLoginNormSchema = ResponseAuthLoginWireSchema.transform
   id: raw.account_id,
   name: raw.name,
   role: raw.role,
+}))
+
+export const ResponseAccountGetPagedWireSchema = z.object({
+  accounts: z.array(AccountExtendedWireSchema),
+  current_page: z.number().int().nonnegative(),
+  total_pages: z.number().int().nonnegative(),
+  total_count: z.number().int().nonnegative(),
+})
+
+export const ResponseAccountGetPagedNormSchema = ResponseAccountGetPagedWireSchema.transform((raw) => ({
+  accounts: raw.accounts ? raw.accounts.map((a) => AccountExtendedNormSchema.parse(a)) : [],
+    currentPage: raw.current_page,
+  totalPages: raw.total_pages,
+  totalCount: raw.total_count,
 }))

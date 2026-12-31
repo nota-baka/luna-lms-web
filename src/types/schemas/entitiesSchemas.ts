@@ -44,3 +44,19 @@ export const TaskNormSchema = TaskWireSchema.transform((raw) => ({
   endsAt: raw.ends_at ? new Date(raw.ends_at) : undefined,
   maxSessionTime: raw.max_session_time,
 }))
+
+export const AccountExtendedWireSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  email: z.string(),
+  role: z.string(),
+  is_deleted: z.boolean(),
+})
+
+export const AccountExtendedNormSchema = AccountExtendedWireSchema.transform((raw) => ({
+  id: raw.id,
+  name: raw.name,
+  email: raw.email,
+  role: raw.role,
+  isDeleted: raw.is_deleted,
+}))
