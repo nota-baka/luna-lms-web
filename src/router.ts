@@ -6,6 +6,7 @@ const Dashboard = () => import('@/comps/Dashboard/DashboardView.vue')
 const Forum = () => import('@/comps/Forum/ForumView.vue')
 const CourseView = () => import('@/comps/Course/CourseView.vue')
 const AdminMainBoard = () => import('@/comps/Admin/MainBoard.vue')
+const AdminAccounts = () => import('@/comps/Admin/AccountBoard/AccountListing.vue')
 
 const routes = [
   {
@@ -23,6 +24,7 @@ const routes = [
   { path: '/forum', component: Forum },
   { path: '/course/:id', component: CourseView },
   { path: '/admin', component: AdminMainBoard },
+  { path: '/admin/accounts', component: AdminAccounts },
 ]
 
 export const router = createRouter({
