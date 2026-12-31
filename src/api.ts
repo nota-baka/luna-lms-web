@@ -1,5 +1,6 @@
 import { ApiError } from '@/types/infer/errs'
 import type {
+  ResponseAccountCreate,
   ResponseAccountGetPaged,
   ResponseAuthLogin,
   ResponseCourseGetPaged,
@@ -7,13 +8,18 @@ import type {
 } from '@/types/infer/resp'
 import { ApiErrorBodySchema } from '@/types/schemas/errSchemas'
 import {
+  ResponseAccountCreateNormSchema,
   ResponseAccountGetPagedNormSchema,
   ResponseAuthLoginNormSchema,
   ResponseCourseGetPagedNormSchema,
   ResponseTaskGetPagedNormSchema,
 } from '@/types/schemas/respSchemas'
 import z from 'zod'
-import type { RequestAccountModify, RequestAuthLogin } from './types/infer/req'
+import type {
+  RequestAccountCreate,
+  RequestAccountModify,
+  RequestAuthLogin,
+} from './types/infer/req'
 
 const BASE_URL = 'http://localhost:8080/api/v1'
 
@@ -146,6 +152,19 @@ export async function AccountGetPaged(
     `${BASE_URL}/admin/account/get/paged?${queryParams}`,
     { method: 'GET', credentials: 'include' },
     ResponseAccountGetPagedNormSchema,
+  )
+}
+
+// Requester: modify account
+export async function AccountCreate(payload: RequestAccountCreate): Promise<ResponseAccountCreate> {
+  return request<ResponseAccountCreate>(
+    `${BASE_URL}/admin/account/add`,
+    {
+      method: 'PUT',
+      credentials: 'include',
+      body: JSON.stringify(payload),
+    },
+    ResponseAccountCreateNormSchema,
   )
 }
 

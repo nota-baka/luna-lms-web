@@ -1,20 +1,25 @@
 <script setup lang="ts">
-import { AccountDelete, AccountGetPaged, AccountModify, AccountRestore } from '@/api'
+import { AccountCreate, AccountDelete, AccountGetPaged, AccountModify, AccountRestore } from '@/api'
 import type { AccountExtended } from '@/types/infer/entities'
-import type { RequestAccountModify } from '@/types/infer/req'
 import { ApiError } from '@/types/infer/errs'
+import type { RequestAccountCreate, RequestAccountModify } from '@/types/infer/req'
 import { useInfiniteScroll } from '@vueuse/core'
-import { computed, ref, useTemplateRef } from 'vue'
-import AccountItem from './AccountItem.vue'
+import { computed, defineAsyncComponent, ref, useTemplateRef } from 'vue'
 import { useRouter } from 'vue-router'
+import AccountItem from './AccountItem.vue'
 
 const router = useRouter()
+
+const AccountCreationView = defineAsyncComponent(() => import('./AccountCreationView.vue'))
+const accountCreationOpened = ref<boolean>(false)
 
 const accountList = ref<AccountExtended[]>([])
 
 const orderBy = ref<string>('name')
 const filterBy = ref<string>('name')
 const filterValue = ref<string>('')
+
+const isSubmitting = ref<boolean>(false)
 
 const preparedList = computed<AccountExtended[]>(() => {
   const fv = filterValue.value.trim()
@@ -85,6 +90,36 @@ const { reset } = useInfiniteScroll(
 function resetList() {
   accountList.value = []
   reset()
+}
+
+async function createAccount(role: string, name: string, email: string, password: string) {
+  try {
+    isSubmitting.value = true
+    const payload: RequestAccountCreate = {
+      role: role,
+      name: name,
+      email: email,
+      password: password,
+    }
+    const data = await AccountCreate(payload)
+    const acc: AccountExtended = {
+      id: data.accountId,
+      role: role,
+      name: name,
+      email: email,
+      isDeleted: false,
+    }
+    accountList.value.push(acc)
+  } catch (err) {
+    if (err instanceof ApiError) {
+      alert(err.message)
+    } else {
+      console.log(err)
+      alert('Unknown error')
+    }
+  } finally {
+    isSubmitting.value = false
+  }
 }
 
 async function modifyAccount(id: string, role: string, name: string, email: string) {
@@ -176,10 +211,17 @@ async function restoreAccount(id: string) {
         <dd><input type="search" v-model="filterValue" /></dd>
       </div>
       <div class="spacer"></div>
-      <div>
-        <button @click="router.back()">Go back</button>
-      </div>
+      <button @click="accountCreationOpened = !accountCreationOpened">
+        {{ accountCreationOpened ? 'Cancel creation' : 'Create account' }}
+      </button>
+      <button @click="router.back()">Go back</button>
     </dl>
+    <AccountCreationView
+      class="acc-creation"
+      v-if="accountCreationOpened"
+      @create="createAccount"
+      :isSubmitting="isSubmitting"
+    />
     <div class="listing" ref="scroll-view">
       <AccountItem
         class="item"
@@ -241,6 +283,10 @@ dd {
 
 dt {
   font-weight: bold;
+}
+
+.acc-creation {
+  margin: 1rem auto;
 }
 
 input,

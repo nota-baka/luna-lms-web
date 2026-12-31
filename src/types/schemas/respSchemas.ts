@@ -46,6 +46,14 @@ export const ResponseAuthLoginNormSchema = ResponseAuthLoginWireSchema.transform
   role: raw.role,
 }))
 
+export const ResponseAccountCreateWireSchema = z.object({
+  account_id: z.string(),
+})
+
+export const ResponseAccountCreateNormSchema = ResponseAccountCreateWireSchema.transform((raw) => ({
+  accountId: raw.account_id,
+}))
+
 export const ResponseAccountGetPagedWireSchema = z.object({
   accounts: z.array(AccountExtendedWireSchema),
   current_page: z.number().int().nonnegative(),
