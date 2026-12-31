@@ -1,15 +1,17 @@
+import { ApiError } from '@/types/infer/errs'
 import type {
+  ResponseAccountGetPaged,
   ResponseAuthLogin,
   ResponseCourseGetPaged,
   ResponseTaskGetPaged,
 } from '@/types/infer/resp'
+import { ApiErrorBodySchema } from '@/types/schemas/errSchemas'
 import {
+  ResponseAccountGetPagedNormSchema,
   ResponseAuthLoginNormSchema,
   ResponseCourseGetPagedNormSchema,
   ResponseTaskGetPagedNormSchema,
 } from '@/types/schemas/respSchemas'
-import { ApiErrorBodySchema } from '@/types/schemas/errSchemas'
-import { ApiError } from '@/types/infer/errs'
 import z from 'zod'
 import type { RequestAuthLogin } from './types/infer/req'
 
@@ -114,6 +116,49 @@ export async function TaskGetPaged(
     { method: 'GET', credentials: 'include' },
     ResponseTaskGetPagedNormSchema,
   )
+}
+
+// /api/v1/admin/account/get/paged?page_number={int}&page_size={int}&order_by={string}&order_desc={bool}&filter_by={string}&filter_value={string} GET
+
+// Requester: get accounts paged
+export async function AccountGetPaged(
+  filterBy: string,
+  filterValue: string,
+  orderBy: string = 'id',
+  orderDesc: boolean = false,
+  currentPage: number = 1,
+  pageLimit: number = 100,
+): Promise<ResponseAccountGetPaged> {
+  const params = <string[]>[]
+  if (filterBy !== '') {
+    params.push(`filter_by=${filterBy}`)
+  }
+  if (filterValue !== '') {
+    params.push(`filter_value=${filterValue}`)
+  }
+  params.push(`order_by=${orderBy}`)
+  if (orderDesc) {
+    params.push('order_desc=true')
+  }
+  params.push(`page_number=${currentPage}`)
+  params.push(`page_limit=${pageLimit}`)
+  const queryParams = params.join('&')
+
+  return request<ResponseAccountGetPaged>(
+    `${BASE_URL}/admin/account/get/paged?${queryParams}`,
+    { method: 'GET', credentials: 'include' },
+    ResponseAccountGetPagedNormSchema,
+  )
+}
+
+// Requester: delete account
+export async function AccountDelete(id: string): Promise<undefined> {
+  return request<undefined>(`${BASE_URL}/admin/account/${id}/remove`, { method: 'DELETE', credentials: 'include' })
+}
+
+// Requester: restore account
+export async function AccountRestore(id: string): Promise<undefined> {
+  return request<undefined>(`${BASE_URL}/admin/account/${id}/restore`, { method: 'POST', credentials: 'include' })
 }
 
 // export interface ResponseCourseParticipantsGetPaged {
