@@ -11,6 +11,7 @@ export async function doLogout() {
       Cookies.remove('email')
       Cookies.remove('name')
       Cookies.remove('role')
+      localStorage.clear()
       router.push('/login')
     } else {
       alert('failed to logout')
