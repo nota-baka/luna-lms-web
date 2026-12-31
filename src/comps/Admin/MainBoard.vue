@@ -8,8 +8,8 @@ const items = <
     route: string
   }[]
 >[
-  { title: 'Accounts', description: 'Manage accounts', route: 'accounts' },
-  { title: 'Courses', description: 'Manage courses', route: 'courses' },
+  { title: 'Accounts', description: 'Manage accounts', route: '/admin/accounts' },
+  { title: 'Courses', description: 'Manage courses', route: '/admin/courses' },
 ]
 </script>
 
