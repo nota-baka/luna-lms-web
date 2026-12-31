@@ -1,0 +1,47 @@
+body {
+  color: var(--color-text);
+}
+
+h1 {
+  margin: 0;
+  text-align: center;
+  padding: 1rem;
+  color: var(--color-bg);
+  background-color: var(--color-text);
+  border-radius: var(--border-radius);
+}
+
+form {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 1rem;
+  max-width: fit-content;
+  padding: 1rem;
+  background-color: var(--color-bg-dimmed);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--border-radius);
+}
+
+button,
+input,
+select {
+  background-color: var(--color-bg);
+  border-radius: var(--border-radius);
+  color: var(--color-text);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--border-radius);
+}
+
+button,
+label {
+  font-weight: bold;
+}
+
+button:hover {
+  background-color: var(--color-accent);
+}
+
+button:disabled {
+  background-color: var(--color-text);
+  color: var(--color-bg-dimmed);
+}
