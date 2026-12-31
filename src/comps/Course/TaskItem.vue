@@ -84,18 +84,9 @@ const dueTimeMsg = computed(() => {
 </template>
 
 <style>
-article {
-  background-color: var(--color-bg);
-  padding: 0.5rem;
-  color: var(--color-text);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow-size) var(--shadow-size) var(--shadow-color);
-}
 header {
   background-color: var(--color-text);
   padding: 0.5rem;
   color: var(--color-bg);
-  border-radius: var(--border-radius);
 }
 </style>
