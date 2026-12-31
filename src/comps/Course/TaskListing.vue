@@ -13,7 +13,7 @@ const props = defineProps<{
 const taskList = ref<Task[]>([])
 const currentPage = ref<number>(0)
 const totalPages = ref<number>(1)
-const pageLimit = 10
+const pageLimit = 100
 
 const sortTasks = (ts1: Task, ts2: Task) => {
   const t1 = ts1.startsAt.getTime()
