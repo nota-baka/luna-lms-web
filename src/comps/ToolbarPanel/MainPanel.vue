@@ -10,7 +10,7 @@ function triggerRoute(route: string) {
 </script>
 
 <template>
-  <div class="panel">
+  <div class="flex-row">
     <button @click="doLogout">Logout</button>
     <button @click="triggerRoute('/dashboard')">Dashboard</button>
     <button @click="triggerRoute('/forum')">Forum</button>
@@ -18,20 +18,8 @@ function triggerRoute(route: string) {
 </template>
 
 <style scoped>
-.panel {
-  display: flex;
-  flex-direction: row;
-}
-button {
-  margin: 0.4em;
-  background-color: var(--color-bg-dimmed);
-  color: var(--color-text);
-  font-weight: bold;
-  border: var(--border-width) double var(--color-bg-dimmed);
-  border-radius: var(--border-radius);
-}
-button:hover {
-  background-color: var(--color-accent);
-  border-color: var(--color-text);
+.flex-row {
+  padding: 0.4em;
+  gap: 0.4em;
 }
 </style>

@@ -190,7 +190,7 @@ async function restoreAccount(id: string) {
 <template>
   <div class="root">
     <h1>Accounts Management</h1>
-    <dl class="panel">
+    <dl class="flex-row dark-bg">
       <div>
         <dt>Order by:</dt>
         <dd>
@@ -229,7 +229,7 @@ async function restoreAccount(id: string) {
       @create="createAccount"
       :isSubmitting="isSubmitting"
     />
-    <div class="listing" ref="scroll-view">
+    <div class="scroll-view flex-col" ref="scroll-view">
       <AccountItem
         class="item"
         @save="modifyAccount"
@@ -248,87 +248,30 @@ async function restoreAccount(id: string) {
 </template>
 
 <style lang="css" scoped>
-.root {
-  margin: 0.5rem;
-  border: var(--border-width) solid var(--color-border);
-}
-
 h1 {
-  background-color: var(--color-text);
-  padding: 0.5rem;
-  margin-left: 1rem;
-  margin-right: 1rem;
-  color: var(--color-bg);
-  border-radius: var(--border-radius);
+  border-radius: 0;
+  margin-bottom: 1rem;
 }
 
-dl {
-  display: flex;
-  flex-direction: row;
+.flex-row {
   gap: 0.5rem;
-  background-color: var(--color-text);
-  color: var(--color-bg);
-  margin: 0 1rem;
-  padding: 0.5rem;
-  border-radius: var(--border-radius);
+  margin: 0 0.5rem;
+  padding: 0.2rem;
 }
 
-dl div {
-  display: flex;
-  flex-direction: column;
+.flex-row {
   justify-content: space-evenly;
-  text-align: center;
 }
 
 .spacer {
   flex: auto;
 }
 
-dd {
-  margin: 0;
-}
-
-dt {
-  font-weight: bold;
-}
-
 .acc-creation {
   margin: 1rem auto;
 }
 
-input,
-select {
-  background-color: var(--color-bg);
-  border-radius: var(--border-radius);
-  color: var(--color-text);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--border-radius);
-}
-
-button {
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--border-radius);
-  font-weight: bold;
-}
-
-button:hover {
-  background-color: var(--color-text);
-  color: var(--color-bg);
-  border-color: var(--color-bg);
-}
-
-.listing {
-  display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-  gap: 1rem;
-  min-height: 1rem;
-  padding: 1rem;
-}
-
-.listing .item {
-  height: 4rem;
+.flex-col .item {
+  min-width: 0;
 }
 </style>

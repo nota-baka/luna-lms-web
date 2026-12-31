@@ -61,10 +61,10 @@ useInfiniteScroll(
 </script>
 
 <template>
-  <div class="root" ref="scroll-view">
+  <div class="scroll-view" ref="scroll-view">
     <section>
       <h2>Tasks</h2>
-      <div class="tasks-grid">
+      <div class="even-grid">
         <TaskItem
           v-for="task in sortedTasks"
           :key="task.id"
@@ -82,18 +82,7 @@ useInfiniteScroll(
 </template>
 
 <style lang="css" scoped>
-.root {
-  margin: 0.5rem;
-  padding: 0.5rem;
-  border: var(--border-width) solid var(--color-border);
-}
-section h2 {
+h2 {
   margin: 1rem;
-  color: var(--color-text);
-}
-.tasks-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: 1rem;
 }
 </style>

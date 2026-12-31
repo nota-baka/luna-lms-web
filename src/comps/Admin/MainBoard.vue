@@ -14,13 +14,11 @@ const items = <
 ]
 </script>
 
-<script lang="ts" setup></script>
-
 <template>
   <div class="root">
     <button @click="doLogout">Logout</button>
     <h1>Admin Panel</h1>
-    <div class="listing">
+    <div class="scroll-view flex-col">
       <MainBoardItem
         v-for="item in items"
         :key="item.title"
@@ -33,31 +31,13 @@ const items = <
 </template>
 
 <style lang="css" scoped>
-.root {
-  padding: 1rem;
-}
-
 h1 {
-  background-color: var(--color-text);
-  padding: 0.5rem;
-  color: var(--color-bg);
-  border-radius: var(--border-radius);
+  border-radius: 0;
 }
 
 button {
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--border-radius);
-  font-weight: bold;
-}
-
-button:hover {
-  background-color: var(--color-text);
-  color: var(--color-bg);
-}
-
-.listing * {
-  margin-bottom: 1rem;
+  font-size: 2em;
+  border: none;
+  border-radius: 0;
 }
 </style>

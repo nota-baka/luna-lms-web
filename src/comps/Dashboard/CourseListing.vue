@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Course } from '@/types/infer/entities.ts'
-import { computed, ref, useTemplateRef } from 'vue'
+import { computed, ref, useTemplateRef, type Ref } from 'vue'
 import CourseItem from './CourseItem.vue'
 import { CourseGetPaged } from '@/api.ts'
 import { ApiError } from '@/types/infer/errs.ts'
@@ -50,6 +50,17 @@ async function updateCourseList() {
   }
 }
 
+const coursesSections = ref<
+  {
+    h: string
+    c: Ref<Course[]>
+  }[]
+>([
+  { h: 'Current courses', c: currentCourses },
+  { h: 'Upcoming courses', c: upcomingCourses },
+  { h: 'Past courses', c: pastCourses },
+])
+
 const scrollView = useTemplateRef('scroll-view')
 
 useInfiniteScroll(
@@ -72,42 +83,13 @@ useInfiniteScroll(
 </script>
 
 <template>
-  <div class="root" ref="scroll-view">
-    <section>
-      <h2>Current courses</h2>
-      <div class="courses-grid">
+  <div class="scroll-view" ref="scroll-view">
+    <h1>Courses</h1>
+    <section v-for="courseSecion in coursesSections" :key="courseSecion.h">
+      <h2>{{ courseSecion.h }}</h2>
+      <div class="even-grid">
         <CourseItem
-          v-for="course in currentCourses"
-          :key="course.id"
-          :id="course.id"
-          :title="course.title"
-          :description="course.description"
-          :keywords="course.keywords"
-          :startsAt="course.startsAt"
-          :endsAt="course.endsAt"
-        />
-      </div>
-    </section>
-    <section>
-      <h2>Upcoming courses</h2>
-      <div class="courses-grid">
-        <CourseItem
-          v-for="course in upcomingCourses"
-          :key="course.id"
-          :id="course.id"
-          :title="course.title"
-          :description="course.description"
-          :keywords="course.keywords"
-          :startsAt="course.startsAt"
-          :endsAt="course.endsAt"
-        />
-      </div>
-    </section>
-    <section>
-      <h2>Past courses</h2>
-      <div class="courses-grid">
-        <CourseItem
-          v-for="course in pastCourses"
+          v-for="course in courseSecion.c"
           :key="course.id"
           :id="course.id"
           :title="course.title"
@@ -122,24 +104,7 @@ useInfiniteScroll(
 </template>
 
 <style lang="css" scoped>
-.root {
-  display: flex;
-  flex-direction: column;
-  margin: 0.5rem;
-  padding: 0.5rem;
-  border: var(--border-width) solid var(--color-border);
-}
-section {
-  margin-bottom: 1rem;
-  border-top: var(--border-width) solid var(--color-border);
-}
-section h2 {
+h2 {
   margin: 1rem;
-  color: var(--color-text);
-}
-.courses-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: 1rem;
 }
 </style>

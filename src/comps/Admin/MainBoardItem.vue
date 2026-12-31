@@ -16,17 +16,10 @@ const props = defineProps<{
 </template>
 
 <style lang="css" scoped>
-article {
-  background-color: var(--color-bg);
+h2 {
+  background-color: var(--color-text);
   padding: 0.5rem;
-  color: var(--color-text);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow-size) var(--shadow-size) var(--shadow-color);
-}
-
-.rlink {
-  text-decoration: none;
+  color: var(--color-bg);
 }
 
 .rlink:hover h2,
@@ -34,16 +27,4 @@ article {
   background-color: var(--color-accent);
   color: var(--color-text);
 }
-
-h2 {
-  background-color: var(--color-text);
-  padding: 0.5rem;
-  color: var(--color-bg);
-  border-radius: var(--border-radius);
-}
-
-p {
-  color: var(--color-text)
-}
-
 </style>
