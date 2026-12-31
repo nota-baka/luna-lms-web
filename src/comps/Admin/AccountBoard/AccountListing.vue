@@ -30,13 +30,13 @@ const preparedList = computed<AccountExtended[]>(() => {
     .sort((a: AccountExtended, b: AccountExtended) => {
       switch (orderBy.value) {
         case 'id':
-          return compareStr(a.id, b.id)
+          return compareStr(a.id.toLowerCase(), b.id.toLowerCase())
         case 'name':
-          return compareStr(a.name, b.name)
+          return compareStr(a.name.toLowerCase(), b.name.toLowerCase())
         case 'email':
-          return compareStr(a.email, b.email)
+          return compareStr(a.email.toLowerCase(), b.email.toLowerCase())
         case 'role':
-          return compareStr(a.role, b.role)
+          return compareStr(a.role.toLowerCase(), b.role.toLowerCase())
         default:
           return 0
       }
