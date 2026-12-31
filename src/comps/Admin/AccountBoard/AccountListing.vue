@@ -117,6 +117,7 @@ async function createAccount(role: string, name: string, email: string, password
       isDeleted: false,
     }
     accountList.value.push(acc)
+    accountCreationOpened.value = false
   } catch (err) {
     if (err instanceof ApiError) {
       alert(err.message)
