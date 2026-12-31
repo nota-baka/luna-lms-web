@@ -23,7 +23,7 @@ function create() {
 </script>
 
 <template>
-  <form @submit.prevent="create">
+  <form class="form-two-col" @submit.prevent="create">
     <h2>Create Account</h2>
     <label for="role">Role:</label>
     <select name="role" v-model="role">
@@ -43,54 +43,9 @@ function create() {
 </template>
 
 <style lang="css" scoped>
-form {
-  display: grid;
-  grid-template-columns: auto auto;
-  gap: 1rem;
-  max-width: fit-content;
-  padding: 1rem;
-  background-color: var(--color-bg-dimmed);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--border-radius);
-  color: var(--color-text);
-}
-
 h2 {
   margin: 0;
-  padding: 0;
   text-align: center;
-  color: var(--color-text);
   grid-column: span 2;
-}
-
-label {
-  font-weight: bold;
-}
-
-input,
-select {
-  background-color: var(--color-bg);
-  border-radius: var(--border-radius);
-  color: var(--color-text);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--border-radius);
-}
-
-button {
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--border-radius);
-  font-weight: bold;
-}
-
-button:hover {
-  background-color: var(--color-text);
-  color: var(--color-bg);
-}
-
-button:disabled {
-  background-color: var(--color-text);
-  color: var(--color-bg);
 }
 </style>
