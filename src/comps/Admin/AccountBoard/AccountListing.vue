@@ -5,6 +5,9 @@ import { ApiError } from '@/types/infer/errs'
 import { useInfiniteScroll } from '@vueuse/core'
 import { computed, ref, useTemplateRef } from 'vue'
 import AccountItem from './AccountItem.vue'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
 
 const accountList = ref<AccountExtended[]>([])
 
@@ -151,6 +154,10 @@ async function restoreAccount(id: string) {
         <dt>Search:</dt>
         <dd><input type="search" v-model="filterValue"/></dd>
       </div>
+      <div class="spacer"></div>
+      <div>
+        <button @click="router.back()">Go back</button>
+      </div>
     </dl>
     <div class="listing" ref="scroll-view">
       <AccountItem
@@ -202,6 +209,10 @@ dl div {
   text-align: center;
 }
 
+.spacer {
+  flex: auto;
+}
+
 dd {
   margin: 0;
 }
@@ -217,6 +228,20 @@ select {
   color: var(--color-text);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--border-radius);
+}
+
+button {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--border-radius);
+  font-weight: bold;
+}
+
+button:hover {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  border-color: var(--color-bg);
 }
 
 .listing {

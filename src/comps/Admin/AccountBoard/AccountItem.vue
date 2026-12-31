@@ -164,6 +164,11 @@ button {
   font-weight: bold;
 }
 
+button:hover {
+  background-color: var(--color-text);
+  color: var(--color-bg)
+}
+
 button:disabled {
   background-color: var(--color-text);
   color: var(--color-bg);
