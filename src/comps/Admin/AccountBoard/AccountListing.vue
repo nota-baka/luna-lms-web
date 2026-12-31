@@ -61,7 +61,14 @@ const pageLimit = 100
 
 async function updateAccountList() {
   try {
-    const data = await AccountGetPaged('', '', 'id', false, currentPage.value + 1, pageLimit)
+    const data = await AccountGetPaged(
+      filterBy.value,
+      filterValue.value,
+      orderBy.value,
+      false,
+      currentPage.value + 1,
+      pageLimit,
+    )
     accountList.value = accountList.value.concat(data.accounts)
     currentPage.value = data.currentPage
     totalPages.value = data.totalPages
@@ -317,6 +324,7 @@ button:hover {
   flex-direction: column;
   overflow-y: auto;
   gap: 1rem;
+  min-height: 1rem;
   padding: 1rem;
 }
 

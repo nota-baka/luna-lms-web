@@ -35,7 +35,7 @@ const isSavable = computed<boolean>(
 const isMenuOpen = ref<boolean>(false)
 
 const isActor = computed<boolean>(() => Cookies.get('id') === props.id)
-const isActorAdmin = computed<boolean>(() => Cookies.get('role') === 'admin')
+const isActorAdmin = computed<boolean>(() => Cookies.get('role') === 'administrator')
 
 function discard() {
   isMenuOpen.value = false
