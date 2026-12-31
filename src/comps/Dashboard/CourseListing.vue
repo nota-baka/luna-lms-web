@@ -83,11 +83,11 @@ useInfiniteScroll(
 </script>
 
 <template>
-  <div class="root" ref="scroll-view">
+  <div class="scroll-view" ref="scroll-view">
     <h1>Courses</h1>
     <section v-for="courseSecion in coursesSections" :key="courseSecion.h">
       <h2>{{ courseSecion.h }}</h2>
-      <div class="even-grid flex-col">
+      <div class="even-grid">
         <CourseItem
           v-for="course in courseSecion.c"
           :key="course.id"
@@ -104,11 +104,6 @@ useInfiniteScroll(
 </template>
 
 <style lang="css" scoped>
-.root {
-  margin: 0.5rem;
-  padding: 0.5rem;
-  border: var(--border-width) solid var(--color-border);
-}
 h2 {
   margin: 1rem;
 }
