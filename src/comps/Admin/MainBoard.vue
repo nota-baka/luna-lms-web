@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { doLogout } from '@/helpers'
 import MainBoardItem from './MainBoardItem.vue'
 
 const items = <
@@ -17,6 +18,7 @@ const items = <
 
 <template>
   <div class="root">
+    <button @click="doLogout">Logout</button>
     <h1>Admin Panel</h1>
     <div class="listing">
       <MainBoardItem
@@ -42,8 +44,20 @@ h1 {
   border-radius: var(--border-radius);
 }
 
+button {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--border-radius);
+  font-weight: bold;
+}
+
+button:hover {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+}
+
 .listing * {
   margin-bottom: 1rem;
 }
-
 </style>

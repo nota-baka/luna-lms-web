@@ -6,7 +6,8 @@ import { useRoute } from 'vue-router'
 const route = useRoute()
 
 const isLoginRoute = computed<boolean>(() => route.path === '/login')
-const showPanel = computed<boolean>(() => !isLoginRoute.value)
+const isAdminRoute = computed<boolean>(() => route.path.startsWith('/admin'))
+const showPanel = computed<boolean>(() => !isLoginRoute.value && !isAdminRoute.value)
 </script>
 
 <template>
