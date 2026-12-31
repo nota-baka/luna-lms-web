@@ -5,6 +5,7 @@ import App from './App.vue'
 import './assets/defaults.css'
 import './assets/global.css'
 import './assets/theme.css'
+import './assets/prebuild.css'
 
 const app = createApp(App)
 
