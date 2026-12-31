@@ -25,12 +25,17 @@ const isEmailChanged = computed<boolean>(() => props.email !== email.value)
 const isRoleChanged = computed<boolean>(() => props.role !== role.value)
 const isNameEmpty = computed<boolean>(() => name.value === '')
 const isEmailEmpty = computed<boolean>(() => email.value === '')
-const isSavable = computed<boolean>(() => (isNameChanged.value || isEmailChanged.value || isRoleChanged.value) && !isNameEmpty.value && !isEmailEmpty.value)
+const isSavable = computed<boolean>(
+  () =>
+    (isNameChanged.value || isEmailChanged.value || isRoleChanged.value) &&
+    !isNameEmpty.value &&
+    !isEmailEmpty.value,
+)
 
 const isMenuOpen = ref<boolean>(false)
 
-const isActor = computed<boolean>(() => Cookies.get("id") === props.id)
-const isActorAdmin = computed<boolean>(() => Cookies.get("role") === 'admin')
+const isActor = computed<boolean>(() => Cookies.get('id') === props.id)
+const isActorAdmin = computed<boolean>(() => Cookies.get('role') === 'admin')
 
 function discard() {
   isMenuOpen.value = false
@@ -41,7 +46,13 @@ function discard() {
 
 function save() {
   isMenuOpen.value = false
-  emit('save', props.id, props.role, props.name, props.email)
+  emit(
+    'save',
+    props.id,
+    role.value !== props.role ? role.value : '',
+    name.value !== props.name ? name.value : '',
+    email.value !== props.email ? email.value : '',
+  )
 }
 </script>
 
@@ -52,14 +63,24 @@ function save() {
         <dt>Name</dt>
         <dd>
           <span v-if="!isMenuOpen">{{ props.name }}</span>
-          <input type="text" :class="{ 'is-empty': isNameEmpty, 'is-changed': !isNameEmpty && isNameChanged }" v-if="isMenuOpen" v-model="name" />
+          <input
+            type="text"
+            :class="{ 'is-empty': isNameEmpty, 'is-changed': !isNameEmpty && isNameChanged }"
+            v-if="isMenuOpen"
+            v-model="name"
+          />
         </dd>
       </div>
       <div>
         <dt>Email</dt>
         <dd>
           <span v-if="!isMenuOpen">{{ props.email }}</span>
-          <input type="email" :class="{ 'is-empty': isEmailEmpty, 'is-changed': !isEmailEmpty && isEmailChanged }" v-if="isMenuOpen" v-model="email" />
+          <input
+            type="email"
+            :class="{ 'is-empty': isEmailEmpty, 'is-changed': !isEmailEmpty && isEmailChanged }"
+            v-if="isMenuOpen"
+            v-model="email"
+          />
         </dd>
       </div>
       <div>
@@ -83,7 +104,9 @@ function save() {
       <button type="submit" :disabled="!isSavable" v-if="isMenuOpen">Save</button>
       <button @click="discard" v-if="isMenuOpen">Discard</button>
       <button @click="emit('restore', props.id)" v-if="props.isDeleted">Restore</button>
-      <button @click="emit('delete', props.id)" v-if="!props.isDeleted && !isMenuOpen">Delete</button>
+      <button @click="emit('delete', props.id)" v-if="!props.isDeleted && !isMenuOpen">
+        Delete
+      </button>
     </section>
   </form>
 </template>
@@ -133,7 +156,8 @@ dd {
   margin: 0;
 }
 
-input, select {
+input,
+select {
   background-color: var(--color-bg);
   border-radius: var(--border-radius);
   color: var(--color-text);
@@ -146,7 +170,7 @@ input, select {
 }
 
 .is-changed {
-  border-color: var(--color-accent)
+  border-color: var(--color-accent);
 }
 
 .control {
@@ -166,12 +190,11 @@ button {
 
 button:hover {
   background-color: var(--color-text);
-  color: var(--color-bg)
+  color: var(--color-bg);
 }
 
 button:disabled {
   background-color: var(--color-text);
   color: var(--color-bg);
 }
-
 </style>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { AccountDelete, AccountGetPaged, AccountRestore } from '@/api'
+import { AccountDelete, AccountGetPaged, AccountModify, AccountRestore } from '@/api'
 import type { AccountExtended } from '@/types/infer/entities'
+import type { RequestAccountModify } from '@/types/infer/req'
 import { ApiError } from '@/types/infer/errs'
 import { useInfiniteScroll } from '@vueuse/core'
 import { computed, ref, useTemplateRef } from 'vue'
@@ -21,23 +22,32 @@ const preparedList = computed<AccountExtended[]>(() => {
     return a > b ? 1 : a < b ? -1 : 0
   }
   return accountList.value
-  .sort((a: AccountExtended, b: AccountExtended) => {
-    switch(orderBy.value) {
-      case 'id': return compareStr(a.id, b.id)
-      case 'name': return compareStr(a.name, b.name)
-      case 'email': return compareStr(a.email, b.email)
-      case 'role': return compareStr(a.role, b.role)
-      default: return 0
-    }
-  })
-  .filter((v) => {
-    switch(filterBy.value) {
-      case 'id': return v.id.toLowerCase().includes(fv)
-      case 'role': return v.role.toLowerCase().includes(fv)
-      case 'email': return v.email.toLowerCase().includes(fv)
-      case 'name': return v.name.toLowerCase().includes(fv)
-    }
-  })
+    .sort((a: AccountExtended, b: AccountExtended) => {
+      switch (orderBy.value) {
+        case 'id':
+          return compareStr(a.id, b.id)
+        case 'name':
+          return compareStr(a.name, b.name)
+        case 'email':
+          return compareStr(a.email, b.email)
+        case 'role':
+          return compareStr(a.role, b.role)
+        default:
+          return 0
+      }
+    })
+    .filter((v) => {
+      switch (filterBy.value) {
+        case 'id':
+          return v.id.toLowerCase().includes(fv)
+        case 'role':
+          return v.role.toLowerCase().includes(fv)
+        case 'email':
+          return v.email.toLowerCase().includes(fv)
+        case 'name':
+          return v.name.toLowerCase().includes(fv)
+      }
+    })
 })
 
 const currentPage = ref<number>(0)
@@ -77,19 +87,30 @@ function resetList() {
   reset()
 }
 
-// function modifyAccount(id: string, role: string, name: string, email: string) {
-//   try {
-//     const data = await AccountModify('', '', 'id', false, currentPage.value + 1, pageLimit)
-
-//   } catch (err) {
-//     if (err instanceof ApiError) {
-//       alert(err.message)
-//     } else {
-//       console.log(err)
-//       alert('Unknown error')
-//     }
-//   }
-// }
+async function modifyAccount(id: string, role: string, name: string, email: string) {
+  try {
+    const payload: RequestAccountModify = {
+      role: role,
+      name: name,
+      email: email,
+    }
+    await AccountModify(id, payload)
+    const index = accountList.value.findIndex((item) => item.id === id)
+    if (index === -1 || !accountList.value[index]) return
+    const acc = accountList.value[index]
+    if (role !== '') acc.role = role
+    if (name !== '') acc.name = name
+    if (email !== '') acc.email = email
+    accountList.value[index] = acc
+  } catch (err) {
+    if (err instanceof ApiError) {
+      alert(err.message)
+    } else {
+      console.log(err)
+      alert('Unknown error')
+    }
+  }
+}
 
 async function deleteAccount(id: string) {
   try {
@@ -152,7 +173,7 @@ async function restoreAccount(id: string) {
       </div>
       <div>
         <dt>Search:</dt>
-        <dd><input type="search" v-model="filterValue"/></dd>
+        <dd><input type="search" v-model="filterValue" /></dd>
       </div>
       <div class="spacer"></div>
       <div>
@@ -162,6 +183,7 @@ async function restoreAccount(id: string) {
     <div class="listing" ref="scroll-view">
       <AccountItem
         class="item"
+        @save="modifyAccount"
         @delete="deleteAccount"
         @restore="restoreAccount"
         v-for="acc in preparedList"

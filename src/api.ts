@@ -13,7 +13,7 @@ import {
   ResponseTaskGetPagedNormSchema,
 } from '@/types/schemas/respSchemas'
 import z from 'zod'
-import type { RequestAuthLogin } from './types/infer/req'
+import type { RequestAccountModify, RequestAuthLogin } from './types/infer/req'
 
 const BASE_URL = 'http://localhost:8080/api/v1'
 
@@ -118,8 +118,6 @@ export async function TaskGetPaged(
   )
 }
 
-// /api/v1/admin/account/get/paged?page_number={int}&page_size={int}&order_by={string}&order_desc={bool}&filter_by={string}&filter_value={string} GET
-
 // Requester: get accounts paged
 export async function AccountGetPaged(
   filterBy: string,
@@ -151,14 +149,32 @@ export async function AccountGetPaged(
   )
 }
 
+// Requester: modify account
+export async function AccountModify(
+  accountId: string,
+  payload: RequestAccountModify,
+): Promise<undefined> {
+  return request<undefined>(`${BASE_URL}/admin/account/${accountId}/modify`, {
+    method: 'PATCH',
+    credentials: 'include',
+    body: JSON.stringify(payload),
+  })
+}
+
 // Requester: delete account
 export async function AccountDelete(id: string): Promise<undefined> {
-  return request<undefined>(`${BASE_URL}/admin/account/${id}/remove`, { method: 'DELETE', credentials: 'include' })
+  return request<undefined>(`${BASE_URL}/admin/account/${id}/remove`, {
+    method: 'DELETE',
+    credentials: 'include',
+  })
 }
 
 // Requester: restore account
 export async function AccountRestore(id: string): Promise<undefined> {
-  return request<undefined>(`${BASE_URL}/admin/account/${id}/restore`, { method: 'POST', credentials: 'include' })
+  return request<undefined>(`${BASE_URL}/admin/account/${id}/restore`, {
+    method: 'POST',
+    credentials: 'include',
+  })
 }
 
 // export interface ResponseCourseParticipantsGetPaged {
