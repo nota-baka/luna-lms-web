@@ -23,15 +23,6 @@ function triggerRoute(route: string) {
   flex-direction: row;
 }
 button {
-  margin: 0.4em;
-  background-color: var(--color-bg-dimmed);
-  color: var(--color-text);
-  font-weight: bold;
-  border: var(--border-width) double var(--color-bg-dimmed);
-  border-radius: var(--border-radius);
-}
-button:hover {
-  background-color: var(--color-accent);
-  border-color: var(--color-text);
+  margin: 0.4rem;
 }
 </style>
