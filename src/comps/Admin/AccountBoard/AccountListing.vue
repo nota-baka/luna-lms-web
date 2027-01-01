@@ -83,7 +83,7 @@ async function updateAccountList() {
 }
 
 const scrollView = useTemplateRef('scroll-view')
-const { reset } = useInfiniteScroll(
+useInfiniteScroll(
   scrollView,
   () => {
     updateAccountList()
@@ -93,11 +93,6 @@ const { reset } = useInfiniteScroll(
     canLoadMore: () => currentPage.value < totalPages.value,
   },
 )
-
-function resetList() {
-  accountList.value = []
-  reset()
-}
 
 async function createAccount(role: string, name: string, email: string, password: string) {
   try {
@@ -189,62 +184,60 @@ async function restoreAccount(id: string) {
 </script>
 
 <template>
-  <div class="root">
-    <h1>Accounts Management</h1>
-    <dl class="flex-row dark-bg">
-      <div>
-        <dt>Order by:</dt>
-        <dd>
-          <select v-model="orderBy">
-            <option value="id">Default</option>
-            <option value="role">Role</option>
-            <option value="name">Name</option>
-            <option value="email">Email</option>
-          </select>
-        </dd>
-      </div>
-      <div>
-        <dt>Filter by:</dt>
-        <dd>
-          <select v-model="filterBy">
-            <option value="name">Name</option>
-            <option value="email">Email</option>
-            <option value="role">Role</option>
-            <option value="id">ID</option>
-          </select>
-        </dd>
-      </div>
-      <div>
-        <dt>Search:</dt>
-        <dd><input type="search" v-model="filterValue" /></dd>
-      </div>
-      <div class="spacer"></div>
-      <button @click="accountCreationOpened = !accountCreationOpened">
-        {{ accountCreationOpened ? 'Cancel creation' : 'Create account' }}
-      </button>
-      <button @click="router.back()">Go back</button>
-    </dl>
-    <AccountCreationView
-      class="acc-creation"
-      v-if="accountCreationOpened"
-      @create="createAccount"
-      :isSubmitting="isSubmitting"
-    />
-    <div class="scroll-view flex-col" ref="scroll-view">
-      <AccountItem
-        class="item"
-        @save="modifyAccount"
-        @delete="deleteAccount"
-        @restore="restoreAccount"
-        v-for="acc in preparedList"
-        :key="acc.id"
-        :id="acc.id"
-        :role="acc.role"
-        :name="acc.name"
-        :email="acc.email"
-        :isDeleted="acc.isDeleted"
-      />
+  <h1>Accounts Management</h1>
+  <dl class="flex-row dark-bg">
+    <div>
+      <dt>Order by:</dt>
+      <dd>
+        <select v-model="orderBy">
+          <option value="id">Default</option>
+          <option value="role">Role</option>
+          <option value="name">Name</option>
+          <option value="email">Email</option>
+        </select>
+      </dd>
     </div>
+    <div>
+      <dt>Filter by:</dt>
+      <dd>
+        <select v-model="filterBy">
+          <option value="name">Name</option>
+          <option value="email">Email</option>
+          <option value="role">Role</option>
+          <option value="id">ID</option>
+        </select>
+      </dd>
+    </div>
+    <div>
+      <dt>Search:</dt>
+      <dd><input type="search" v-model="filterValue" /></dd>
+    </div>
+    <div class="spacer"></div>
+    <button @click="accountCreationOpened = !accountCreationOpened">
+      {{ accountCreationOpened ? 'Cancel creation' : 'Create account' }}
+    </button>
+    <button @click="router.back()">Go back</button>
+  </dl>
+  <AccountCreationView
+    class="acc-creation"
+    v-if="accountCreationOpened"
+    @create="createAccount"
+    :isSubmitting="isSubmitting"
+  />
+  <div class="scroll-view flex-col" ref="scroll-view">
+    <AccountItem
+      class="item"
+      @save="modifyAccount"
+      @delete="deleteAccount"
+      @restore="restoreAccount"
+      v-for="acc in preparedList"
+      :key="acc.id"
+      :id="acc.id"
+      :role="acc.role"
+      :name="acc.name"
+      :email="acc.email"
+      :isDeleted="acc.isDeleted"
+    />
   </div>
 </template>
 
