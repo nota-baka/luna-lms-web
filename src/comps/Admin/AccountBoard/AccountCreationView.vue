@@ -23,7 +23,7 @@ function create() {
 </script>
 
 <template>
-  <form class="form-two-col" @submit.prevent="create">
+  <form class="form-two-col item-cont" @submit.prevent="create">
     <h2>Create Account</h2>
     <label for="role">Role:</label>
     <select name="role" v-model="role">

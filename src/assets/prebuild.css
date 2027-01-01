@@ -29,3 +29,8 @@
   background-color: var(--color-text);
   color: var(--color-bg);
 }
+
+.item-cont {
+  background-color: var(--color-bg-dimmed);
+  box-shadow: var(--shadow-size) var(--shadow-size) var(--shadow-color);
+}

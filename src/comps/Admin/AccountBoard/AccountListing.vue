@@ -251,10 +251,8 @@ h1 {
   gap: 0.5rem;
   margin: 0 0.5rem;
   padding: 0.2rem;
-}
-
-.flex-row {
   justify-content: space-evenly;
+
 }
 
 .spacer {

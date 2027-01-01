@@ -62,7 +62,7 @@ async function tryLogin() {
 
 <template>
   <div class="form-center">
-    <form class="form-two-col" @submit.prevent="tryLogin">
+    <form class="form-two-col item-cont" @submit.prevent="tryLogin">
       <h1>Login into account</h1>
       <label for="email-input">Email Address:</label>
       <input name="email-input" placeholder="your email" type="email" required v-model="email" />

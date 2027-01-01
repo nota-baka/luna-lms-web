@@ -19,6 +19,7 @@ function triggerRoute(route: string) {
 
 <style scoped>
 .flex-row {
+  border-radius: 0;
   padding: 0.4em;
   gap: 0.4em;
 }

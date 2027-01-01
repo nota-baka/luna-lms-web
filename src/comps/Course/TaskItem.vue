@@ -67,7 +67,7 @@ const dueTimeMsg = computed(() => {
 </script>
 
 <template>
-  <article>
+  <article class="item-cont">
     <!-- <RouterLink class="rlink" :to=""> -->
     <header>
       <!-- TODO: add usage of max session time -->

@@ -57,7 +57,7 @@ function save() {
 </script>
 
 <template>
-  <form @submit.prevent="save" class="flex-row" :class="{'is-deleted': props.isDeleted }">
+  <form @submit.prevent="save" class="flex-row item-cont" :class="{'is-deleted': props.isDeleted }">
     <dl>
       <div class="dark-bg">
         <dt>Name</dt>

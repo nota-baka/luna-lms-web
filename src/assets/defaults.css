@@ -25,12 +25,6 @@ input {
   color: var(--color-text);
 }
 
-article,
-form {
-  background-color: var(--color-bg-dimmed);
-  box-shadow: var(--shadow-size) var(--shadow-size) var(--shadow-color);
-}
-
 .form-two-col {
   display: grid;
   grid-template-columns: auto auto;

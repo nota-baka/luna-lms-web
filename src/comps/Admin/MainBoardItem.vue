@@ -7,7 +7,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <article>
+  <article class="item-cont">
     <RouterLink class="rlink" :to="props.route">
       <h2>{{ props.title }}</h2>
       <p>{{ props.description }}</p>

@@ -14,7 +14,7 @@ const courseLink = computed(() => `/course/${props.id}`)
 </script>
 
 <template>
-  <article>
+  <article class="item-cont">
     <RouterLink class="rlink" :to="courseLink">
       <header>
         <h3>{{ props.title }}</h3>
