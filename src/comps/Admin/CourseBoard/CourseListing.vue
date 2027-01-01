@@ -170,6 +170,7 @@ useInfiniteScroll(
     :starts-at="c.startsAt"
     :ends-at="c.endsAt"
     :managers="c.managers"
+    @edit="openEditor"
     />
   </div>
   <dialog ref="editor-dialog" @close="onEditorClosed" @click="onDialogClick">

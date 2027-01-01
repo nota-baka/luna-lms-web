@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import type { Course } from '@/types/infer/entities'
+import { computed } from 'vue'
 
 const props = defineProps<{
   id: string
@@ -11,13 +12,29 @@ const props = defineProps<{
   managers?: string[]
 }>()
 
+const emit = defineEmits<{
+  (e: 'edit', course: Course): void
+}>()
+
 const startsAtLocale = computed<string>(() => props.startsAt.toLocaleDateString())
 const endsAtLocale = computed<string>(() => (props.endsAt ? props.endsAt.toLocaleDateString() : ''))
 const keywordsJoined = computed<string>(() => props.keywords.join(', '))
 
 const colNum = computed<number>(() => (props.endsAt ? 5 : 4))
-const editOpened = ref<boolean>(false)
 
+const course = computed<Course>(() => ({
+  id: props.id,
+  title: props.title,
+  description: props.description,
+  keywords: props.keywords,
+  startsAt: props.startsAt,
+  endsAt: props.endsAt,
+  managers: props.managers,
+}))
+
+function doemit() {
+  emit('edit', course.value)
+}
 </script>
 
 <template>
@@ -49,7 +66,7 @@ const editOpened = ref<boolean>(false)
     </div>
     <div class="spacer"></div>
     <div class="flex-col">
-      <button @click="editOpened = !editOpened">{{ editOpened ? 'Discard' : 'Edit' }}</button>
+      <button @click="doemit">Edit</button>
       <button>Delete</button>
     </div>
   </dl>
