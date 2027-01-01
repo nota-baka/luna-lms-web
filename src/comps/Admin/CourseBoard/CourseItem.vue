@@ -18,9 +18,6 @@ const keywordsJoined = computed<string>(() => props.keywords.join(', '))
 const colNum = computed<number>(() => (props.endsAt ? 5 : 4))
 const editOpened = ref<boolean>(false)
 
-async function toggleEdit() {
-  editOpened.value = !editOpened.value
-}
 </script>
 
 <template>
@@ -52,7 +49,7 @@ async function toggleEdit() {
     </div>
     <div class="spacer"></div>
     <div class="flex-col">
-      <button>{{ editOpened ? 'Discard' : 'Edit' }}</button>
+      <button @click="editOpened = !editOpened">{{ editOpened ? 'Discard' : 'Edit' }}</button>
       <button>Delete</button>
     </div>
   </dl>

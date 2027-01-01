@@ -5,10 +5,10 @@ import { ApiError } from '@/types/infer/errs'
 import { useInfiniteScroll } from '@vueuse/core'
 import { computed, ref, useTemplateRef } from 'vue'
 import { useRouter } from 'vue-router'
+import CourseEditor from './CourseEditor.vue'
 import CourseItem from './CourseItem.vue'
 
 const router = useRouter()
-// TODO: Course creation view
 
 const courseList = ref<Course[]>([])
 
@@ -17,6 +17,10 @@ const filterBy = ref<string>('title')
 const filterValue = ref<string>('')
 
 const isSubmitting = ref<boolean>(false)
+
+const editorDialog = useTemplateRef<HTMLDialogElement>('editor-dialog')
+const isEditorOpen = ref<boolean>(false)
+const editedCourse = ref<Course | null>(null)
 
 const preparedList = computed<Course[]>(() => {
   const fv = filterValue.value.trim().toLowerCase()
@@ -75,6 +79,40 @@ async function updateCourseList() {
   }
 }
 
+function openEditor(course?: Course) {
+  editedCourse.value = course ?? null
+  isEditorOpen.value = true
+  if (!editorDialog.value?.open) {
+    editorDialog.value?.showModal()
+  }
+}
+
+function onDialogClick(e: MouseEvent) {
+  const dialog = editorDialog.value
+  if (!dialog) {
+    return
+  }
+  const rect = dialog.getBoundingClientRect()
+  const isOutside =
+    e.clientX < rect.left ||
+    e.clientX > rect.right ||
+    e.clientY < rect.top ||
+    e.clientY > rect.bottom
+  if (isOutside) {
+    dialog.close()
+  }
+}
+
+function onEditorClosed() {
+  isEditorOpen.value = false
+  editedCourse.value = null
+}
+
+function onEditorSubmit() {
+  // TODO: call course create/update API, then refresh courseList
+  editorDialog.value?.close()
+}
+
 const scrollView = useTemplateRef('scroll-view')
 useInfiniteScroll(
   scrollView,
@@ -117,6 +155,7 @@ useInfiniteScroll(
       <dd><input type="search" v-model="filterValue" /></dd>
     </div>
     <div class="spacer"></div>
+    <button @click="openEditor()">New course</button>
     <button @click="router.back()">Go back</button>
   </dl>
   <div class="scroll-view flex-col" ref="scroll-view">
@@ -133,6 +172,22 @@ useInfiniteScroll(
     :managers="c.managers"
     />
   </div>
+  <dialog ref="editor-dialog" @close="onEditorClosed" @click="onDialogClick">
+    <CourseEditor
+      v-if="isEditorOpen"
+      :key="editedCourse?.id ?? 'new'"
+      :id="editedCourse?.id"
+      :title="editedCourse?.title"
+      :description="editedCourse?.description"
+      :keywords="editedCourse?.keywords"
+      :starts-at="editedCourse?.startsAt"
+      :ends-at="editedCourse?.endsAt"
+      :managers="editedCourse?.managers"
+      :is-submitting="isSubmitting"
+      @edit="onEditorSubmit"
+      @create="onEditorSubmit"
+    />
+  </dialog>
 </template>
 
 <style lang="css" scoped>
@@ -155,5 +210,16 @@ h1 {
 
 .flex-col .item {
   min-width: 0;
+}
+
+dialog {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+}
+
+dialog::backdrop {
+  background: color-mix(in srgb, var(--color-text) 30%, transparent);
 }
 </style>
