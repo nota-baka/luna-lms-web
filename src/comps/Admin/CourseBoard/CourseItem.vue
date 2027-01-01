@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue'
 
 const props = defineProps<{
   id: string
@@ -12,12 +12,19 @@ const props = defineProps<{
 }>()
 
 const startsAtLocale = computed<string>(() => props.startsAt.toLocaleDateString())
-const endsAtLocale = computed<string>(() => props.endsAt ? props.endsAt.toLocaleDateString() : '')
+const endsAtLocale = computed<string>(() => (props.endsAt ? props.endsAt.toLocaleDateString() : ''))
 const keywordsJoined = computed<string>(() => props.keywords.join(', '))
+
+const colNum = computed<number>(() => (props.endsAt ? 5 : 4))
+const editOpened = ref<boolean>(false)
+
+async function toggleEdit() {
+  editOpened.value = !editOpened.value
+}
 </script>
 
 <template>
-  <dl class="flex-row item-cont">
+  <dl class="item-cont">
     <div class="dark-bg">
       <dt>Title</dt>
       <dd tabindex="0">{{ props.title }}</dd>
@@ -43,9 +50,12 @@ const keywordsJoined = computed<string>(() => props.keywords.join(', '))
       <dd tabindex="0">{{ endsAtLocale }}</dd>
       <span class="tooltip item-cont">{{ endsAtLocale }}</span>
     </div>
-    <div></div>
+    <div class="spacer"></div>
+    <div class="flex-col">
+      <button>{{ editOpened ? 'Discard' : 'Edit' }}</button>
+      <button>Delete</button>
+    </div>
   </dl>
-  <slot></slot>
 </template>
 
 <style lang="css" scoped>
@@ -53,7 +63,7 @@ dl {
   flex: 1 0 auto;
   min-width: 0;
   display: grid;
-  grid-template-columns: repeat(5, 12rem) 1fr;
+  grid-template-columns: repeat(v-bind(colNum), 12rem) 1fr 6rem;
   gap: 0.5rem;
   margin: 0;
   padding: 0.2rem;
@@ -76,25 +86,16 @@ dl div {
   padding: 0.2rem;
 }
 
-.tooltip {
-  display: none;
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  padding: 0.3rem;
-  color: var(--color-text);
-  overflow-wrap: anywhere;
-}
-
 dd:hover + .tooltip,
 dd:focus-visible + .tooltip {
   display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 dd:focus-visible + .tooltip {
   outline: var(--border-width) solid var(--color-accent);
+}
+
+.flex-col {
+  gap: 0;
 }
 </style>
