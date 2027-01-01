@@ -22,7 +22,7 @@ const filterValue = ref<string>('')
 const isSubmitting = ref<boolean>(false)
 
 const preparedList = computed<AccountExtended[]>(() => {
-  const fv = filterValue.value.trim()
+  const fv = filterValue.value.trim().toLowerCase()
   const compareStr = (a: string, b: string): number => {
     return a > b ? 1 : a < b ? -1 : 0
   }
