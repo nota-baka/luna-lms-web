@@ -30,7 +30,7 @@ const preparedList = computed<Course[]>(() => {
   const compareDate = (a: Date, b: Date): number => {
     return a > b ? 1 : a < b ? -1 : 0
   }
-  return courseList.value
+  return [...courseList.value]
     .sort((a: Course, b: Course) => {
       switch (orderBy.value) {
         case 'id':
