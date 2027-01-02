@@ -15,7 +15,7 @@ const props = defineProps<{
 const formTitle = ref<string>(props.title ?? '')
 const formDescription = ref<string>(props.description ?? '')
 const formKeywords = ref<string[]>(props.keywords ?? [])
-const formStartsAt = ref<Date>(props.startsAt ?? new Date())
+const formStartsAt = ref<Date>(props.startsAt ?? nextDay(new Date()))
 const formEndsAt = ref<Date | undefined>(props.endsAt)
 const formEndsAtEnabled = ref<boolean>(props.endsAt ? true : false)
 const formManagers = ref<string[]>(props.managers ?? [])
@@ -47,7 +47,16 @@ function fromDateInputValue(v: string): Date {
   return new Date(v + 'T00:00:00')
 }
 
+function nextDay(d: Date): Date {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)
+}
+
 const editMode = computed<boolean>(() => (props.id ? true : false))
+
+const minStartsAtText = editMode.value ? undefined : toDateInputValue(nextDay(new Date()))
+const minEndsAtText = computed<string | undefined>(() =>
+  editMode.value ? undefined : toDateInputValue(nextDay(formStartsAt.value)),
+)
 
 const emit = defineEmits<{
   (
@@ -66,7 +75,7 @@ const emit = defineEmits<{
       description?: string
       keywords?: string[]
       startsAt?: Date
-      endsAt?: Date | null // null clears the end date, undefined leaves it unchanged
+      endsAt?: Date | null
       managers?: string[]
     },
   ): void
@@ -124,6 +133,7 @@ async function submit() {
       id="description"
       type="text"
       placeholder="Basic Linux CLI commands and environment usage"
+      required
       v-model="formDescription"
     />
     <label for="keywords">Keywords:</label>
@@ -131,10 +141,11 @@ async function submit() {
       id="keywords"
       type="text"
       placeholder="linux cli administration"
+      required
       v-model="formKeywordsText"
     />
     <label for="starts-at">Start date:</label>
-    <input id="starts-at" type="date" v-model="formStartsAtText" />
+    <input id="starts-at" type="date" required v-model="formStartsAtText" :min="minStartsAtText" />
     <label for="ends-at">End date:</label>
     <span>
       <input
@@ -143,7 +154,13 @@ async function submit() {
         v-model="formEndsAtEnabled"
         aria-label="Enable end date"
       />
-      <input id="ends-at" type="date" v-model="formEndsAtText" :disabled="!formEndsAtEnabled" />
+      <input
+        id="ends-at"
+        type="date"
+        v-model="formEndsAtText"
+        :disabled="!formEndsAtEnabled"
+        :min="minEndsAtText"
+      />
     </span>
     <button type="submit">{{ editMode ? 'Edit' : 'Create' }}</button>
   </form>
