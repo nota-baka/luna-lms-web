@@ -115,7 +115,6 @@ async function createAccount(course: {
   keywords: string[]
   startsAt: Date
   endsAt?: Date
-  managers?: string[]
 }) {
   try {
     const payload: RequestCourseCreate = {
@@ -124,7 +123,6 @@ async function createAccount(course: {
       keywords: course.keywords,
       starts_at: course.startsAt.toISOString(),
       ends_at: course.endsAt ? course.endsAt.toISOString() : undefined,
-      course_managers: course.managers ? course.managers : undefined,
     }
     const data = await CourseCreate(payload)
     const newCourse: Course = {
@@ -134,7 +132,6 @@ async function createAccount(course: {
       keywords: course.keywords,
       startsAt: course.startsAt,
       endsAt: course.endsAt,
-      managers: course.managers,
     }
     courseList.value.push(newCourse)
   } catch (err) {
@@ -204,7 +201,6 @@ useInfiniteScroll(
       :keywords="c.keywords"
       :starts-at="c.startsAt"
       :ends-at="c.endsAt"
-      :managers="c.managers"
       @edit="openEditor"
     />
   </div>
@@ -218,7 +214,6 @@ useInfiniteScroll(
       :keywords="editedCourse?.keywords"
       :starts-at="editedCourse?.startsAt"
       :ends-at="editedCourse?.endsAt"
-      :managers="editedCourse?.managers"
       :is-submitting="isSubmitting"
       @create="createAccount"
     />
