@@ -25,3 +25,9 @@ export async function doLogout() {
     }
   }
 }
+
+const zeroTime = new Date(0);
+zeroTime.setUTCFullYear(1, 0, 1);
+zeroTime.setUTCHours(0, 0, 0, 0);
+
+export const zeroTimeIso = zeroTime.toISOString()
