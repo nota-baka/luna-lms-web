@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { Course } from '@/types/infer/entities'
 import { computed, ref, watch } from 'vue'
 
 const props = defineProps<{
@@ -91,39 +90,33 @@ const emit = defineEmits<{
   ): void
 }>()
 
-async function edit() {
-  if (!props.id) {
-    return
+async function submit() {
+  if (editMode.value && props.id) {
+    const effectiveEndsAt = formEndsAtEnabled.value ? formEndsAt.value : undefined
+    emit('edit', {
+      id: props.id,
+      title: formTitle.value === props.title ? undefined : formTitle.value,
+      description: formDescription.value === props.description ? undefined : formDescription.value,
+      keywords: formKeywords.value === props.keywords ? undefined : formKeywords.value,
+      startsAt: formStartsAt.value === props.startsAt ? undefined : formStartsAt.value,
+      endsAt: effectiveEndsAt === props.endsAt ? undefined : (effectiveEndsAt ?? null),
+      managers: formManagers.value.length === 0 ? undefined : formManagers.value,
+    })
+  } else {
+    emit('create', {
+      title: formTitle.value,
+      description: formDescription.value,
+      keywords: formKeywords.value,
+      startsAt: formStartsAt.value,
+      endsAt: formEndsAtEnabled.value ? formEndsAt.value : undefined,
+      managers: formManagers.value.length === 0 ? undefined : formManagers.value,
+    })
   }
-  const effectiveEndsAt = formEndsAtEnabled.value ? formEndsAt.value : undefined
-  emit('edit', {
-    id: props.id,
-    title: formTitle.value === props.title ? undefined : formTitle.value,
-    description: formDescription.value === props.description ? undefined : formDescription.value,
-    keywords: formKeywords.value === props.keywords ? undefined : formKeywords.value,
-    startsAt: formStartsAt.value === props.startsAt ? undefined : formStartsAt.value,
-    endsAt: effectiveEndsAt === props.endsAt ? undefined : (effectiveEndsAt ?? null),
-    managers: formManagers.value.length === 0 ? undefined : formManagers.value,
-  })
-}
-
-async function create() {
-  if (editMode.value) {
-    return
-  }
-  emit('create', {
-    title: formTitle.value,
-    description: formDescription.value,
-    keywords: formKeywords.value,
-    startsAt: formStartsAt.value,
-    endsAt: formEndsAtEnabled.value ? formEndsAt.value : undefined,
-    managers: formManagers.value.length === 0 ? undefined : formManagers.value,
-  })
 }
 </script>
 
 <template>
-  <form class="form-two-col item-cont" @submit.prevent="editMode ? edit : create">
+  <form class="form-two-col item-cont" @submit.prevent="submit">
     <label for="title">Title:</label>
     <input id="title" type="text" placeholder="Linux Essentials" required v-model="formTitle" />
     <label for="description">Description:</label>

@@ -2,6 +2,7 @@ import type {
   ResponseAccountCreateNormSchema,
   ResponseAccountGetPagedNormSchema,
   ResponseAuthLoginNormSchema,
+  ResponseCourseCreateNormSchema,
   ResponseCourseGetPagedNormSchema,
   ResponseTaskGetPagedNormSchema,
 } from '@/types/schemas/respSchemas'
@@ -12,3 +13,4 @@ export type ResponseCourseGetPaged = z.infer<typeof ResponseCourseGetPagedNormSc
 export type ResponseTaskGetPaged = z.infer<typeof ResponseTaskGetPagedNormSchema>
 export type ResponseAccountCreate = z.infer<typeof ResponseAccountCreateNormSchema>
 export type ResponseAccountGetPaged = z.infer<typeof ResponseAccountGetPagedNormSchema>
+export type ResponseCourseCreate = z.infer<typeof ResponseCourseCreateNormSchema>

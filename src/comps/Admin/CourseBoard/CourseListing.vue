@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { CourseGetPaged } from '@/api'
+import { CourseCreate, CourseGetPaged } from '@/api'
 import type { Course } from '@/types/infer/entities'
 import { ApiError } from '@/types/infer/errs'
+import type { RequestCourseCreate } from '@/types/infer/req'
 import { useInfiniteScroll } from '@vueuse/core'
 import { computed, ref, useTemplateRef } from 'vue'
 import { useRouter } from 'vue-router'
@@ -108,8 +109,42 @@ function onEditorClosed() {
   editedCourse.value = null
 }
 
-function onEditorSubmit() {
-  // TODO: call course create/update API, then refresh courseList
+async function createAccount(course: {
+  title: string
+  description: string
+  keywords: string[]
+  startsAt: Date
+  endsAt?: Date
+  managers?: string[]
+}) {
+  try {
+    const payload: RequestCourseCreate = {
+      title: course.title,
+      description: course.description,
+      keywords: course.keywords,
+      starts_at: course.startsAt.toISOString(),
+      ends_at: course.endsAt ? course.endsAt.toISOString() : undefined,
+      course_managers: course.managers ? course.managers : undefined,
+    }
+    const data = await CourseCreate(payload)
+    const newCourse: Course = {
+      id: data.courseId,
+      title: course.title,
+      description: course.description,
+      keywords: course.keywords,
+      startsAt: course.startsAt,
+      endsAt: course.endsAt,
+      managers: course.managers,
+    }
+    courseList.value.push(newCourse)
+  } catch (err) {
+    if (err instanceof ApiError) {
+      alert(err.message)
+    } else {
+      console.log(err)
+      alert('Unknown error')
+    }
+  }
   editorDialog.value?.close()
 }
 
@@ -160,17 +195,17 @@ useInfiniteScroll(
   </dl>
   <div class="scroll-view flex-col" ref="scroll-view">
     <CourseItem
-    class="item"
-    v-for="c in preparedList"
-    :key="c.id"
-    :id="c.id"
-    :title="c.title"
-    :description="c.description"
-    :keywords="c.keywords"
-    :starts-at="c.startsAt"
-    :ends-at="c.endsAt"
-    :managers="c.managers"
-    @edit="openEditor"
+      class="item"
+      v-for="c in preparedList"
+      :key="c.id"
+      :id="c.id"
+      :title="c.title"
+      :description="c.description"
+      :keywords="c.keywords"
+      :starts-at="c.startsAt"
+      :ends-at="c.endsAt"
+      :managers="c.managers"
+      @edit="openEditor"
     />
   </div>
   <dialog ref="editor-dialog" @close="onEditorClosed" @click="onDialogClick">
@@ -185,8 +220,7 @@ useInfiniteScroll(
       :ends-at="editedCourse?.endsAt"
       :managers="editedCourse?.managers"
       :is-submitting="isSubmitting"
-      @edit="onEditorSubmit"
-      @create="onEditorSubmit"
+      @create="createAccount"
     />
   </dialog>
 </template>
@@ -202,7 +236,6 @@ h1 {
   margin: 0 0.5rem;
   padding: 0.2rem;
   justify-content: space-evenly;
-
 }
 
 .spacer {

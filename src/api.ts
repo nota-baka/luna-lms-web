@@ -3,6 +3,7 @@ import type {
   ResponseAccountCreate,
   ResponseAccountGetPaged,
   ResponseAuthLogin,
+  ResponseCourseCreate,
   ResponseCourseGetPaged,
   ResponseTaskGetPaged,
 } from '@/types/infer/resp'
@@ -11,6 +12,7 @@ import {
   ResponseAccountCreateNormSchema,
   ResponseAccountGetPagedNormSchema,
   ResponseAuthLoginNormSchema,
+  ResponseCourseCreateNormSchema,
   ResponseCourseGetPagedNormSchema,
   ResponseTaskGetPagedNormSchema,
 } from '@/types/schemas/respSchemas'
@@ -19,6 +21,7 @@ import type {
   RequestAccountCreate,
   RequestAccountModify,
   RequestAuthLogin,
+  RequestCourseCreate,
 } from './types/infer/req'
 
 const BASE_URL = 'http://localhost:8080/api/v1'
@@ -194,6 +197,20 @@ export async function AccountRestore(id: string): Promise<undefined> {
     method: 'POST',
     credentials: 'include',
   })
+}
+
+// Requester: create course
+export async function CourseCreate(payload: RequestCourseCreate): Promise<ResponseCourseCreate> {
+  console.log(JSON.stringify(payload))
+  return request<ResponseCourseCreate>(
+    `${BASE_URL}/admin/course/add`,
+    {
+      method: 'PUT',
+      credentials: 'include',
+      body: JSON.stringify(payload),
+    },
+    ResponseCourseCreateNormSchema,
+  )
 }
 
 // export interface ResponseCourseParticipantsGetPaged {
