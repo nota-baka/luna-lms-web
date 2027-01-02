@@ -7,6 +7,7 @@ export const CourseWireSchema = z.object({
   keywords: z.array(z.string()),
   starts_at: z.iso.datetime({ offset: true }),
   ends_at: z.iso.datetime({ offset: true }).optional().nullable(),
+  is_deleted: z.boolean(),
 })
 
 export const CourseNormSchema = CourseWireSchema.transform((raw) => ({
@@ -16,6 +17,7 @@ export const CourseNormSchema = CourseWireSchema.transform((raw) => ({
   keywords: raw.keywords,
   startsAt: new Date(raw.starts_at),
   endsAt: raw.ends_at ? new Date(raw.ends_at) : undefined,
+  isDeleted: raw.is_deleted,
 }))
 
 export const AccountSchema = z.object({

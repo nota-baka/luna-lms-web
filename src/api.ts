@@ -225,6 +225,22 @@ export async function CourseModify(
   })
 }
 
+// Requeser: delete course
+export async function CourseDelete(id: string): Promise<undefined> {
+  return request<undefined>(`${BASE_URL}/admin/course/${id}/remove`, {
+    method: 'DELETE',
+    credentials: 'include',
+  })
+}
+
+// Requester: restore course
+export async function CourseRestore(id: string): Promise<undefined> {
+  return request<undefined>(`${BASE_URL}/admin/course/${id}/restore`, {
+    method: 'POST',
+    credentials: 'include',
+  })
+}
+
 // export interface ResponseCourseParticipantsGetPaged {
 //   accounts: CourseParticipant[]
 //   currentPage: number

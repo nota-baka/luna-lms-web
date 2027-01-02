@@ -9,11 +9,13 @@ const props = defineProps<{
   keywords: string[]
   startsAt: Date
   endsAt?: Date
-  managers?: string[]
+  isDeleted: boolean
 }>()
 
 const emit = defineEmits<{
   (e: 'edit', course: Course): void
+  (e: 'delete', id: string): void
+  (e: 'restore', id: string): void
 }>()
 
 const startsAtLocale = computed<string>(() => props.startsAt.toLocaleDateString())
@@ -29,16 +31,24 @@ const course = computed<Course>(() => ({
   keywords: props.keywords,
   startsAt: props.startsAt,
   endsAt: props.endsAt,
-  managers: props.managers,
+  isDeleted: props.isDeleted,
 }))
 
-function doemit() {
+function editCourse() {
   emit('edit', course.value)
+}
+
+function toggleCourse() {
+  if (props.isDeleted) {
+    emit('restore', props.id)
+  } else {
+    emit('delete', props.id)
+  }
 }
 </script>
 
 <template>
-  <dl class="item-cont">
+  <dl class="item-cont" :class="{ 'item-deleted': props.isDeleted }">
     <div class="dark-bg">
       <dt>Title</dt>
       <dd tabindex="0">{{ props.title }}</dd>
@@ -66,8 +76,10 @@ function doemit() {
     </div>
     <div class="spacer"></div>
     <div class="flex-col">
-      <button @click="doemit">Edit</button>
-      <button>Delete</button>
+      <button @click="editCourse">Edit</button>
+      <button @click="toggleCourse">
+        {{ props.isDeleted ? 'Restore' : 'Delete' }}
+      </button>
     </div>
   </dl>
 </template>
@@ -111,5 +123,9 @@ dd:focus-visible + .tooltip {
 
 .flex-col {
   gap: 0;
+}
+
+.item-deleted {
+  background-color: grey;
 }
 </style>

@@ -8,7 +8,6 @@ const props = defineProps<{
   keywords?: string[]
   startsAt?: Date
   endsAt?: Date
-  managers?: string[]
   isSubmitting: boolean
 }>()
 
@@ -18,7 +17,6 @@ const formKeywords = ref<string[]>(props.keywords ?? [])
 const formStartsAt = ref<Date>(props.startsAt ?? nextDay(new Date()))
 const formEndsAt = ref<Date | undefined>(props.endsAt)
 const formEndsAtEnabled = ref<boolean>(props.endsAt ? true : false)
-const formManagers = ref<string[]>(props.managers ?? [])
 
 const formKeywordsText = ref<string>(formKeywords.value.join(' '))
 watch(formKeywordsText, (v: string) => {
@@ -109,7 +107,6 @@ async function submit() {
       keywords: formKeywords.value === props.keywords ? undefined : formKeywords.value,
       startsAt: formStartsAt.value === props.startsAt ? undefined : formStartsAt.value,
       endsAt: effectiveEndsAt === props.endsAt ? undefined : (effectiveEndsAt ?? null),
-      managers: formManagers.value.length === 0 ? undefined : formManagers.value,
     })
   } else {
     emit('create', {
@@ -118,7 +115,6 @@ async function submit() {
       keywords: formKeywords.value,
       startsAt: formStartsAt.value,
       endsAt: formEndsAtEnabled.value ? formEndsAt.value : undefined,
-      managers: formManagers.value.length === 0 ? undefined : formManagers.value,
     })
   }
 }

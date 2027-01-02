@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CourseCreate, CourseGetPaged, CourseModify } from '@/api'
+import { CourseCreate, CourseDelete, CourseGetPaged, CourseModify, CourseRestore } from '@/api'
 import { zeroTimeIso } from '@/helpers'
 import type { Course } from '@/types/infer/entities'
 import { ApiError } from '@/types/infer/errs'
@@ -133,6 +133,7 @@ async function createCourse(course: {
       keywords: course.keywords,
       startsAt: course.startsAt,
       endsAt: course.endsAt,
+      isDeleted: false,
     }
     courseList.value.push(newCourse)
   } catch (err) {
@@ -186,6 +187,38 @@ async function modifyCourse(course: {
     }
   }
   editorDialog.value?.close()
+}
+
+async function deleteCourse(id: string) {
+  try {
+    await CourseDelete(id)
+    const index = courseList.value.findIndex((item) => item.id === id)
+    if (index === -1 || !courseList.value[index]) return
+    courseList.value[index].isDeleted = true
+  } catch (err) {
+    if (err instanceof ApiError) {
+      alert(err.message)
+    } else {
+      console.log(err)
+      alert('Unknown error')
+    }
+  }
+}
+
+async function restoreCourse(id: string) {
+  try {
+    await CourseRestore(id)
+    const index = courseList.value.findIndex((item) => item.id === id)
+    if (index === -1 || !courseList.value[index]) return
+    courseList.value[index].isDeleted = false
+  } catch (err) {
+    if (err instanceof ApiError) {
+      alert(err.message)
+    } else {
+      console.log(err)
+      alert('Unknown error')
+    }
+  }
 }
 
 const scrollView = useTemplateRef('scroll-view')
@@ -244,7 +277,10 @@ useInfiniteScroll(
       :keywords="c.keywords"
       :starts-at="c.startsAt"
       :ends-at="c.endsAt"
+      :is-deleted="c.isDeleted"
       @edit="openEditor"
+      @delete="deleteCourse"
+      @restore="restoreCourse"
     />
   </div>
   <dialog ref="editor-dialog" @close="onEditorClosed" @click="onDialogClick">
