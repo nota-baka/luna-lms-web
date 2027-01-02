@@ -22,6 +22,7 @@ import type {
   RequestAccountModify,
   RequestAuthLogin,
   RequestCourseCreate,
+  RequestCourseModify,
 } from './types/infer/req'
 
 const BASE_URL = 'http://localhost:8080/api/v1'
@@ -201,7 +202,6 @@ export async function AccountRestore(id: string): Promise<undefined> {
 
 // Requester: create course
 export async function CourseCreate(payload: RequestCourseCreate): Promise<ResponseCourseCreate> {
-  console.log(JSON.stringify(payload))
   return request<ResponseCourseCreate>(
     `${BASE_URL}/admin/course/add`,
     {
@@ -211,6 +211,18 @@ export async function CourseCreate(payload: RequestCourseCreate): Promise<Respon
     },
     ResponseCourseCreateNormSchema,
   )
+}
+
+// Requester: modify course
+export async function CourseModify(
+  courseId: string,
+  payload: RequestCourseModify,
+): Promise<undefined> {
+  return request<undefined>(`${BASE_URL}/admin/course/${courseId}/modify`, {
+    method: 'PATCH',
+    credentials: 'include',
+    body: JSON.stringify(payload),
+  })
 }
 
 // export interface ResponseCourseParticipantsGetPaged {

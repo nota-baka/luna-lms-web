@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { CourseCreate, CourseGetPaged } from '@/api'
+import { CourseCreate, CourseGetPaged, CourseModify } from '@/api'
+import { zeroTimeIso } from '@/helpers'
 import type { Course } from '@/types/infer/entities'
 import { ApiError } from '@/types/infer/errs'
-import type { RequestCourseCreate } from '@/types/infer/req'
+import type { RequestCourseCreate, RequestCourseModify } from '@/types/infer/req'
 import { useInfiniteScroll } from '@vueuse/core'
 import { computed, ref, useTemplateRef } from 'vue'
 import { useRouter } from 'vue-router'
@@ -145,6 +146,48 @@ async function createCourse(course: {
   editorDialog.value?.close()
 }
 
+async function modifyCourse(course: {
+  id: string
+  title?: string
+  description?: string
+  keywords?: string[]
+  startsAt?: Date
+  endsAt?: Date | null
+  managers?: string[]
+}) {
+  try {
+    const payload: RequestCourseModify = {
+      title: course.title,
+      description: course.description,
+      keywords: course.keywords,
+      starts_at: course.startsAt ? course.startsAt.toISOString() : undefined,
+      ends_at: course.endsAt
+        ? course.endsAt.toISOString()
+        : course.endsAt === null
+          ? zeroTimeIso
+          : undefined,
+    }
+    await CourseModify(course.id, payload)
+    const index = courseList.value.findIndex((item) => item.id === course.id)
+    if (index === -1 || !courseList.value[index]) return
+    const old = courseList.value[index]
+    old.title = course.title ?? old.title
+    old.description = course.description ?? old.description
+    old.keywords = course.keywords ?? old.keywords
+    old.startsAt = course.startsAt ?? old.startsAt
+    old.endsAt = course.endsAt ? course.endsAt : course.endsAt === null ? undefined : old.endsAt
+    courseList.value[index] = old
+  } catch (err) {
+    if (err instanceof ApiError) {
+      alert(err.message)
+    } else {
+      console.log(err)
+      alert('Unknown error')
+    }
+  }
+  editorDialog.value?.close()
+}
+
 const scrollView = useTemplateRef('scroll-view')
 useInfiniteScroll(
   scrollView,
@@ -156,7 +199,6 @@ useInfiniteScroll(
     canLoadMore: () => currentPage.value < totalPages.value,
   },
 )
-
 </script>
 
 <template>
@@ -217,6 +259,7 @@ useInfiniteScroll(
       :ends-at="editedCourse?.endsAt"
       :is-submitting="isSubmitting"
       @create="createCourse"
+      @edit="modifyCourse"
     />
   </dialog>
 </template>

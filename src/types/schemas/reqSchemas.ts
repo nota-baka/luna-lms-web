@@ -26,3 +26,11 @@ export const RequestCourseCreateSchema = z.object({
   starts_at: z.iso.date(),
   ends_at: z.iso.date().optional(),
 })
+
+export const RequestCourseModifySchema = z.object({
+  title: z.string().optional(),
+  description: z.string().optional(),
+  keywords: z.array(z.string()).optional(),
+  starts_at: z.iso.date().optional(),
+  ends_at: z.iso.date().optional(),
+})
