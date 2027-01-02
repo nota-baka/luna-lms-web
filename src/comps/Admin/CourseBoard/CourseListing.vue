@@ -109,7 +109,7 @@ function onEditorClosed() {
   editedCourse.value = null
 }
 
-async function createAccount(course: {
+async function createCourse(course: {
   title: string
   description: string
   keywords: string[]
@@ -156,6 +156,7 @@ useInfiniteScroll(
     canLoadMore: () => currentPage.value < totalPages.value,
   },
 )
+
 </script>
 
 <template>
@@ -215,7 +216,7 @@ useInfiniteScroll(
       :starts-at="editedCourse?.startsAt"
       :ends-at="editedCourse?.endsAt"
       :is-submitting="isSubmitting"
-      @create="createAccount"
+      @create="createCourse"
     />
   </dialog>
 </template>
