@@ -19,7 +19,7 @@ export const RequestAccountModifySchema = z.object({
   password: z.string().optional(),
 })
 
-export const RequestCourseCreateWireSchema = z.object({
+export const RequestCourseCreateSchema = z.object({
   title: z.string(),
   description: z.string(),
   keywords: z.array(z.string()),

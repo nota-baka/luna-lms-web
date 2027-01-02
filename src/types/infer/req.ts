@@ -3,7 +3,7 @@ import {
   RequestAccountCreateSchema,
   RequestAccountModifySchema,
   RequestAuthLoginSchema,
-  RequestCourseCreateWireSchema as RequestCourseCreateSchema,
+  RequestCourseCreateSchema as RequestCourseCreateSchema,
 } from '../schemas/reqSchemas'
 
 export type RequestAuthLogin = z.infer<typeof RequestAuthLoginSchema>
